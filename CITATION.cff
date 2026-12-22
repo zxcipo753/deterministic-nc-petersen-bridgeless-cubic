@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript when using the result or the accompanying verification program."
+message: "Please cite the manuscript when using the result, the Python verification program, or the Lean 4 formalization."
 type: software
-title: "Deterministic NC Perfect Matching and Weighted-Spanning Perfect Matchings in Bridgeless Cubic Multigraphs"
-version: "1.0.0"
-date-released: "2026-12-22"
+title: "Deterministic NC Perfect Matching and Well-Spread Perfect Matchings in Bridgeless Cubic Multigraphs"
+version: "1.1.0"
+date-released: "2026-12-23"
 license: MIT
 authors:
   - family-names: Peng
@@ -19,7 +19,7 @@ contact:
     email: qianpeng@student.unimelb.edu.au
 preferred-citation:
   type: unpublished
-  title: "Deterministic NC Perfect Matching and Weighted-Spanning Perfect Matchings in Bridgeless Cubic Multigraphs"
+  title: "Deterministic NC Perfect Matching and Well-Spread Perfect Matchings in Bridgeless Cubic Multigraphs"
   authors:
     - family-names: Peng
       given-names: Qian
@@ -29,5 +29,5 @@ preferred-citation:
       given-names: Peiwei
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
-  date-released: "2026-12-22"
-  version: "1.0.0"
+  date-released: "2026-12-23"
+  version: "1.1.0"

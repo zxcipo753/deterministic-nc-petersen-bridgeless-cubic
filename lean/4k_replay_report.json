@@ -1,0 +1,1053 @@
+{
+  "file_count": 16,
+  "source_sha256": "68808d7d30359d212fe3fc4416340c990ef6df9406298d8849946daa26a5792e",
+  "headline_gate_count": 71,
+  "targets": [
+    "PetersenNC.MainTheorem.cubicCutParity",
+    "PetersenNC.MainTheorem.cutSubmodularPosimodular",
+    "PetersenNC.MainTheorem.petersenClassCutGeTwo",
+    "PetersenNC.MainTheorem.isPetersenClassCompSound",
+    "PetersenNC.MainTheorem.perfectMatchingTwoThreeCut",
+    "PetersenNC.MainTheorem.tutteBergeMultigraph",
+    "PetersenNC.MainTheorem.tutteSufficiencyMultigraph",
+    "PetersenNC.MainTheorem.petersenPrescribedEdge",
+    "PetersenNC.MainTheorem.petersenForbiddenEdge",
+    "PetersenNC.MainTheorem.threePortTutteAndLift",
+    "PetersenNC.MainTheorem.twoPortBothPatternsExist",
+    "PetersenNC.MainTheorem.signatureCardEq",
+    "PetersenNC.MainTheorem.noPortlessComponent",
+    "PetersenNC.MainTheorem.componentHitsTwoPorts",
+    "PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift",
+    "PetersenNC.MainTheorem.figure1LadderSameSignature",
+    "PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted",
+    "PetersenNC.MainTheorem.singleCertDeletionBridgeless",
+    "PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless",
+    "PetersenNC.MainTheorem.chainAlternatesAndOddLength",
+    "PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage",
+    "PetersenNC.MainTheorem.suppressionMatchingLift",
+    "PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge",
+    "PetersenNC.MainTheorem.expanderDecompositionExists",
+    "PetersenNC.MainTheorem.marksCountBound",
+    "PetersenNC.MainTheorem.noShortEvenCycleDensity",
+    "PetersenNC.MainTheorem.countingReduction",
+    "PetersenNC.MainTheorem.absorptionProgress",
+    "PetersenNC.MainTheorem.expanderFaultTolerantDiameter",
+    "PetersenNC.MainTheorem.witnessOrCycleCertificate",
+    "PetersenNC.MainTheorem.lemNestDifferentCycles",
+    "PetersenNC.MainTheorem.attachmentDensityBound",
+    "PetersenNC.MainTheorem.attachmentEndsDistinct",
+    "PetersenNC.MainTheorem.threeCloseAttachmentsImpossible",
+    "PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps",
+    "PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments",
+    "PetersenNC.MainTheorem.shortExtPathAndAtMostOne",
+    "PetersenNC.MainTheorem.lemOneExteriorEdge",
+    "PetersenNC.MainTheorem.simpleCycleCutEven",
+    "PetersenNC.MainTheorem.cleanWitnessTGeF",
+    "PetersenNC.MainTheorem.markForcingLen4And6",
+    "PetersenNC.MainTheorem.markForcingLen8",
+    "PetersenNC.MainTheorem.markForcingLenGe10",
+    "PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark",
+    "PetersenNC.MainTheorem.laminarNonemptyCardLe",
+    "PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame",
+    "PetersenNC.MainTheorem.boundedInterfaceLe19",
+    "PetersenNC.MainTheorem.layerPigeonholeAndLemProgress",
+    "PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth",
+    "PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise",
+    "PetersenNC.MainTheorem.continuousQuadraticExpectation",
+    "PetersenNC.MainTheorem.divisionFreeResidueTest",
+    "PetersenNC.MainTheorem.commonDenomClearing",
+    "PetersenNC.MainTheorem.residueBitConstantOnSegment",
+    "PetersenNC.MainTheorem.existsSampleAttainingExpectation",
+    "PetersenNC.MainTheorem.exclusionIncidenceIdentities",
+    "PetersenNC.MainTheorem.packingLoadBound",
+    "PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore",
+    "PetersenNC.MainTheorem.bitFixingNonzeroBranch",
+    "PetersenNC.MainTheorem.weightedWalkDPAndK4Witness",
+    "PetersenNC.MainTheorem.misGoodDegreeSum",
+    "PetersenNC.MainTheorem.misPrefixWeightWindow",
+    "PetersenNC.MainTheorem.misEstimatorLeIndicator",
+    "PetersenNC.MainTheorem.misExpectedProgress",
+    "PetersenNC.MainTheorem.misRoundIndependenceAndDecay",
+    "PetersenNC.MainTheorem.threeCutUncrossingExact",
+    "PetersenNC.MainTheorem.uncrossingReducesCrossings",
+    "PetersenNC.MainTheorem.laminarCutEquationSpan",
+    "PetersenNC.MainTheorem.blockQuotientAndLaminarLift",
+    "PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden",
+    "PetersenNC.MainTheorem.crossingMultigraphWSPMWitness",
+    "PetersenNC.MainTheorem.cubicCutParity_rfl",
+    "PetersenNC.MainTheorem.cutSubmodularPosimodular_rfl",
+    "PetersenNC.MainTheorem.petersenClassCutGeTwo_rfl",
+    "PetersenNC.MainTheorem.isPetersenClassCompSound_rfl",
+    "PetersenNC.MainTheorem.perfectMatchingTwoThreeCut_rfl",
+    "PetersenNC.MainTheorem.tutteBergeMultigraph_rfl",
+    "PetersenNC.MainTheorem.tutteSufficiencyMultigraph_rfl",
+    "PetersenNC.MainTheorem.petersenPrescribedEdge_rfl",
+    "PetersenNC.MainTheorem.petersenForbiddenEdge_rfl",
+    "PetersenNC.MainTheorem.threePortTutteAndLift_rfl",
+    "PetersenNC.MainTheorem.twoPortBothPatternsExist_rfl",
+    "PetersenNC.MainTheorem.signatureCardEq_rfl",
+    "PetersenNC.MainTheorem.noPortlessComponent_rfl",
+    "PetersenNC.MainTheorem.componentHitsTwoPorts_rfl",
+    "PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift_rfl",
+    "PetersenNC.MainTheorem.figure1LadderSameSignature_rfl",
+    "PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted_rfl",
+    "PetersenNC.MainTheorem.singleCertDeletionBridgeless_rfl",
+    "PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless_rfl",
+    "PetersenNC.MainTheorem.chainAlternatesAndOddLength_rfl",
+    "PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage_rfl",
+    "PetersenNC.MainTheorem.suppressionMatchingLift_rfl",
+    "PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge_rfl",
+    "PetersenNC.MainTheorem.expanderDecompositionExists_rfl",
+    "PetersenNC.MainTheorem.marksCountBound_rfl",
+    "PetersenNC.MainTheorem.noShortEvenCycleDensity_rfl",
+    "PetersenNC.MainTheorem.countingReduction_rfl",
+    "PetersenNC.MainTheorem.absorptionProgress_rfl",
+    "PetersenNC.MainTheorem.expanderFaultTolerantDiameter_rfl",
+    "PetersenNC.MainTheorem.witnessOrCycleCertificate_rfl",
+    "PetersenNC.MainTheorem.lemNestDifferentCycles_rfl",
+    "PetersenNC.MainTheorem.attachmentDensityBound_rfl",
+    "PetersenNC.MainTheorem.attachmentEndsDistinct_rfl",
+    "PetersenNC.MainTheorem.threeCloseAttachmentsImpossible_rfl",
+    "PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps_rfl",
+    "PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments_rfl",
+    "PetersenNC.MainTheorem.shortExtPathAndAtMostOne_rfl",
+    "PetersenNC.MainTheorem.lemOneExteriorEdge_rfl",
+    "PetersenNC.MainTheorem.simpleCycleCutEven_rfl",
+    "PetersenNC.MainTheorem.cleanWitnessTGeF_rfl",
+    "PetersenNC.MainTheorem.markForcingLen4And6_rfl",
+    "PetersenNC.MainTheorem.markForcingLen8_rfl",
+    "PetersenNC.MainTheorem.markForcingLenGe10_rfl",
+    "PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark_rfl",
+    "PetersenNC.MainTheorem.laminarNonemptyCardLe_rfl",
+    "PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame_rfl",
+    "PetersenNC.MainTheorem.boundedInterfaceLe19_rfl",
+    "PetersenNC.MainTheorem.layerPigeonholeAndLemProgress_rfl",
+    "PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth_rfl",
+    "PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise_rfl",
+    "PetersenNC.MainTheorem.continuousQuadraticExpectation_rfl",
+    "PetersenNC.MainTheorem.divisionFreeResidueTest_rfl",
+    "PetersenNC.MainTheorem.commonDenomClearing_rfl",
+    "PetersenNC.MainTheorem.residueBitConstantOnSegment_rfl",
+    "PetersenNC.MainTheorem.existsSampleAttainingExpectation_rfl",
+    "PetersenNC.MainTheorem.exclusionIncidenceIdentities_rfl",
+    "PetersenNC.MainTheorem.packingLoadBound_rfl",
+    "PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore_rfl",
+    "PetersenNC.MainTheorem.bitFixingNonzeroBranch_rfl",
+    "PetersenNC.MainTheorem.weightedWalkDPAndK4Witness_rfl",
+    "PetersenNC.MainTheorem.misGoodDegreeSum_rfl",
+    "PetersenNC.MainTheorem.misPrefixWeightWindow_rfl",
+    "PetersenNC.MainTheorem.misEstimatorLeIndicator_rfl",
+    "PetersenNC.MainTheorem.misExpectedProgress_rfl",
+    "PetersenNC.MainTheorem.misRoundIndependenceAndDecay_rfl",
+    "PetersenNC.MainTheorem.threeCutUncrossingExact_rfl",
+    "PetersenNC.MainTheorem.uncrossingReducesCrossings_rfl",
+    "PetersenNC.MainTheorem.laminarCutEquationSpan_rfl",
+    "PetersenNC.MainTheorem.blockQuotientAndLaminarLift_rfl",
+    "PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden_rfl",
+    "PetersenNC.MainTheorem.crossingMultigraphWSPMWitness_rfl",
+    "PetersenNC.MainTheorem.verified_bundle"
+  ],
+  "computable_solvers": [
+    "PetersenNC.Multigraph.isPetersenClassComp",
+    "PetersenNC.hasPerfectMatchingOnComp",
+    "PetersenNC.shoreSignatureComp",
+    "PetersenNC.verifyCycleCertComp",
+    "PetersenNC.ratFract",
+    "PetersenNC.residueBitsComp",
+    "PetersenNC.residueCellsComp",
+    "PetersenNC.fixBitsComp",
+    "PetersenNC.weightedWalkDP",
+    "PetersenNC.k4JointCertCountComp",
+    "PetersenNC.MISGraph.deterministicMISStepComp",
+    "PetersenNC.MISGraph.deterministicMISComp",
+    "PetersenNC.uncrossPair",
+    "PetersenNC.crossingMaskRow",
+    "PetersenNC.crossingMaskCheck"
+  ],
+  "computability_and_eval": "COMPUTABILITY_OK\n(\"1_isPetersenClassComp\", true, true, true, true)\n(\"2_hasPerfectMatchingOnComp_k4\", true)\n(\"3_shoreSignatureComp_ladder2_eq_ladder4\", true, [0, 3, 5, 10, 12, 15], [0, 0, 0, 0], [[0, 0, 0, 0]])\n(\"4_verifyCycleCertComp_k4\", true)\n(\"5_ratFract_residueBitsComp\", 1 / 3, [true, false, false])\n(\"6_residueCellsComp_fixBitsComp\", 20, [true, true], 1)\n(\"7_k4JointCertCountComp\", 2, 2080)\n(\"8_deterministicMISComp_C4\", 2)\n(\"9_uncrossPair_crossing\", 1, 5)\n(\"10_crossingMaskCheck\", true)",
+  "build_ran": true,
+  "total_lines": 22652,
+  "axioms": {
+    "PetersenNC.MainTheorem.cubicCutParity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.cutSubmodularPosimodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenClassCutGeTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.isPetersenClassCompSound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.perfectMatchingTwoThreeCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.tutteBergeMultigraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.tutteSufficiencyMultigraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenPrescribedEdge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenForbiddenEdge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.threePortTutteAndLift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.twoPortBothPatternsExist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.signatureCardEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.noPortlessComponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.componentHitsTwoPorts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.figure1LadderSameSignature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.singleCertDeletionBridgeless": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.chainAlternatesAndOddLength": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.suppressionMatchingLift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.expanderDecompositionExists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.marksCountBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.noShortEvenCycleDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.countingReduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.absorptionProgress": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.expanderFaultTolerantDiameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.witnessOrCycleCertificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.lemNestDifferentCycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.attachmentDensityBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.attachmentEndsDistinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.threeCloseAttachmentsImpossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.shortExtPathAndAtMostOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.lemOneExteriorEdge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.simpleCycleCutEven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.cleanWitnessTGeF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.markForcingLen4And6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.markForcingLen8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.markForcingLenGe10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.laminarNonemptyCardLe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.boundedInterfaceLe19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.layerPigeonholeAndLemProgress": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.continuousQuadraticExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.divisionFreeResidueTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.commonDenomClearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.residueBitConstantOnSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.existsSampleAttainingExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.exclusionIncidenceIdentities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.packingLoadBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.bitFixingNonzeroBranch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.weightedWalkDPAndK4Witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misGoodDegreeSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misPrefixWeightWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misEstimatorLeIndicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misExpectedProgress": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misRoundIndependenceAndDecay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.threeCutUncrossingExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.uncrossingReducesCrossings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.laminarCutEquationSpan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.blockQuotientAndLaminarLift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.crossingMultigraphWSPMWitness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.cubicCutParity_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.cutSubmodularPosimodular_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenClassCutGeTwo_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.isPetersenClassCompSound_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.perfectMatchingTwoThreeCut_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.tutteBergeMultigraph_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.tutteSufficiencyMultigraph_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenPrescribedEdge_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenForbiddenEdge_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.threePortTutteAndLift_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.twoPortBothPatternsExist_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.signatureCardEq_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.noPortlessComponent_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.componentHitsTwoPorts_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.figure1LadderSameSignature_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.singleCertDeletionBridgeless_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.chainAlternatesAndOddLength_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.suppressionMatchingLift_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.expanderDecompositionExists_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.marksCountBound_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.noShortEvenCycleDensity_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.countingReduction_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.expanderFaultTolerantDiameter_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.witnessOrCycleCertificate_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.lemNestDifferentCycles_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.attachmentDensityBound_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.attachmentEndsDistinct_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.threeCloseAttachmentsImpossible_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.shortExtPathAndAtMostOne_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.lemOneExteriorEdge_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.simpleCycleCutEven_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.cleanWitnessTGeF_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.markForcingLen4And6_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.markForcingLen8_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.markForcingLenGe10_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.laminarNonemptyCardLe_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.boundedInterfaceLe19_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.layerPigeonholeAndLemProgress_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.continuousQuadraticExpectation_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.divisionFreeResidueTest_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.commonDenomClearing_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.residueBitConstantOnSegment_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.existsSampleAttainingExpectation_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.exclusionIncidenceIdentities_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.packingLoadBound_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.bitFixingNonzeroBranch_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.weightedWalkDPAndK4Witness_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misGoodDegreeSum_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misPrefixWeightWindow_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misEstimatorLeIndicator_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misExpectedProgress_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.misRoundIndependenceAndDecay_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.threeCutUncrossingExact_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.uncrossingReducesCrossings_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.laminarCutEquationSpan_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.blockQuotientAndLaminarLift_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.crossingMultigraphWSPMWitness_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.verified_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PetersenNC.MainTheorem.absorptionProgress_rfl": [],
+    "PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth_rfl": []
+  },
+  "raw_print_axioms": "'PetersenNC.MainTheorem.cubicCutParity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.cutSubmodularPosimodular' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenClassCutGeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.isPetersenClassCompSound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.perfectMatchingTwoThreeCut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.tutteBergeMultigraph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.tutteSufficiencyMultigraph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenPrescribedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenForbiddenEdge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.threePortTutteAndLift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.twoPortBothPatternsExist' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.signatureCardEq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.noPortlessComponent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.componentHitsTwoPorts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.figure1LadderSameSignature' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.singleCertDeletionBridgeless' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.chainAlternatesAndOddLength' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.suppressionMatchingLift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.expanderDecompositionExists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.marksCountBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.noShortEvenCycleDensity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.countingReduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.absorptionProgress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.expanderFaultTolerantDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.witnessOrCycleCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.lemNestDifferentCycles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.attachmentDensityBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.attachmentEndsDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.threeCloseAttachmentsImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.shortExtPathAndAtMostOne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.lemOneExteriorEdge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.simpleCycleCutEven' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.cleanWitnessTGeF' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.markForcingLen4And6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.markForcingLen8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.markForcingLenGe10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.laminarNonemptyCardLe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.boundedInterfaceLe19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.layerPigeonholeAndLemProgress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PetersenNC.MainTheorem.continuousQuadraticExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.divisionFreeResidueTest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.commonDenomClearing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.residueBitConstantOnSegment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.existsSampleAttainingExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.exclusionIncidenceIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.packingLoadBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.bitFixingNonzeroBranch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.weightedWalkDPAndK4Witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misGoodDegreeSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misPrefixWeightWindow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misEstimatorLeIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misExpectedProgress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misRoundIndependenceAndDecay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.threeCutUncrossingExact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.uncrossingReducesCrossings' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.laminarCutEquationSpan' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.blockQuotientAndLaminarLift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PetersenNC.MainTheorem.crossingMultigraphWSPMWitness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.cubicCutParity_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.cutSubmodularPosimodular_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenClassCutGeTwo_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.isPetersenClassCompSound_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.perfectMatchingTwoThreeCut_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.tutteBergeMultigraph_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.tutteSufficiencyMultigraph_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenPrescribedEdge_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenForbiddenEdge_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.threePortTutteAndLift_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.twoPortBothPatternsExist_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.signatureCardEq_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.noPortlessComponent_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.componentHitsTwoPorts_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.figure1LadderSameSignature_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.singleCertDeletionBridgeless_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless_rfl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PetersenNC.MainTheorem.chainAlternatesAndOddLength_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.suppressionMatchingLift_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge_rfl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PetersenNC.MainTheorem.expanderDecompositionExists_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.marksCountBound_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.noShortEvenCycleDensity_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.countingReduction_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.absorptionProgress_rfl' does not depend on any axioms\n'PetersenNC.MainTheorem.expanderFaultTolerantDiameter_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.witnessOrCycleCertificate_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.lemNestDifferentCycles_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.attachmentDensityBound_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.attachmentEndsDistinct_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.threeCloseAttachmentsImpossible_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.shortExtPathAndAtMostOne_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.lemOneExteriorEdge_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.simpleCycleCutEven_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.cleanWitnessTGeF_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.markForcingLen4And6_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.markForcingLen8_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.markForcingLenGe10_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.laminarNonemptyCardLe_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.boundedInterfaceLe19_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.layerPigeonholeAndLemProgress_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth_rfl' does not depend on any axioms\n'PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise_rfl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PetersenNC.MainTheorem.continuousQuadraticExpectation_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.divisionFreeResidueTest_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.commonDenomClearing_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.residueBitConstantOnSegment_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.existsSampleAttainingExpectation_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.exclusionIncidenceIdentities_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.packingLoadBound_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.bitFixingNonzeroBranch_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.weightedWalkDPAndK4Witness_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misGoodDegreeSum_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misPrefixWeightWindow_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misEstimatorLeIndicator_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misExpectedProgress_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.misRoundIndependenceAndDecay_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.threeCutUncrossingExact_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.uncrossingReducesCrossings_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.laminarCutEquationSpan_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.blockQuotientAndLaminarLift_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden_rfl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PetersenNC.MainTheorem.crossingMultigraphWSPMWitness_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PetersenNC.MainTheorem.verified_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "export": {
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "bytes": 352270236,
+    "lines": 6639922,
+    "sha256": "12feeac128c3a1ddf7222e84eab2f5db2481212e785e11cf1baa5ce87e13ec1a",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targets": [
+      "PetersenNC.MainTheorem.absorptionProgress",
+      "PetersenNC.MainTheorem.absorptionProgress_rfl",
+      "PetersenNC.MainTheorem.attachmentDensityBound",
+      "PetersenNC.MainTheorem.attachmentDensityBound_rfl",
+      "PetersenNC.MainTheorem.attachmentEndsDistinct",
+      "PetersenNC.MainTheorem.attachmentEndsDistinct_rfl",
+      "PetersenNC.MainTheorem.bitFixingNonzeroBranch",
+      "PetersenNC.MainTheorem.bitFixingNonzeroBranch_rfl",
+      "PetersenNC.MainTheorem.blockQuotientAndLaminarLift",
+      "PetersenNC.MainTheorem.blockQuotientAndLaminarLift_rfl",
+      "PetersenNC.MainTheorem.boundedInterfaceLe19",
+      "PetersenNC.MainTheorem.boundedInterfaceLe19_rfl",
+      "PetersenNC.MainTheorem.chainAlternatesAndOddLength",
+      "PetersenNC.MainTheorem.chainAlternatesAndOddLength_rfl",
+      "PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage",
+      "PetersenNC.MainTheorem.chainNoLoopAndLiftCoverage_rfl",
+      "PetersenNC.MainTheorem.cleanWitnessTGeF",
+      "PetersenNC.MainTheorem.cleanWitnessTGeF_rfl",
+      "PetersenNC.MainTheorem.commonDenomClearing",
+      "PetersenNC.MainTheorem.commonDenomClearing_rfl",
+      "PetersenNC.MainTheorem.componentHitsTwoPorts",
+      "PetersenNC.MainTheorem.componentHitsTwoPorts_rfl",
+      "PetersenNC.MainTheorem.continuousQuadraticExpectation",
+      "PetersenNC.MainTheorem.continuousQuadraticExpectation_rfl",
+      "PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise",
+      "PetersenNC.MainTheorem.continuousResidueMarginalsAndPairwise_rfl",
+      "PetersenNC.MainTheorem.countingReduction",
+      "PetersenNC.MainTheorem.countingReduction_rfl",
+      "PetersenNC.MainTheorem.crossingMultigraphWSPMWitness",
+      "PetersenNC.MainTheorem.crossingMultigraphWSPMWitness_rfl",
+      "PetersenNC.MainTheorem.cubicCutParity",
+      "PetersenNC.MainTheorem.cubicCutParity_rfl",
+      "PetersenNC.MainTheorem.cutSubmodularPosimodular",
+      "PetersenNC.MainTheorem.cutSubmodularPosimodular_rfl",
+      "PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps",
+      "PetersenNC.MainTheorem.cyclicGapAveragingAndEqGaps_rfl",
+      "PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted",
+      "PetersenNC.MainTheorem.disjointFootprintsAvoidDeleted_rfl",
+      "PetersenNC.MainTheorem.divisionFreeResidueTest",
+      "PetersenNC.MainTheorem.divisionFreeResidueTest_rfl",
+      "PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark",
+      "PetersenNC.MainTheorem.everyMinimalCleanWitnessHasMark_rfl",
+      "PetersenNC.MainTheorem.exclusionIncidenceIdentities",
+      "PetersenNC.MainTheorem.exclusionIncidenceIdentities_rfl",
+      "PetersenNC.MainTheorem.existsSampleAttainingExpectation",
+      "PetersenNC.MainTheorem.existsSampleAttainingExpectation_rfl",
+      "PetersenNC.MainTheorem.expanderDecompositionExists",
+      "PetersenNC.MainTheorem.expanderDecompositionExists_rfl",
+      "PetersenNC.MainTheorem.expanderFaultTolerantDiameter",
+      "PetersenNC.MainTheorem.expanderFaultTolerantDiameter_rfl",
+      "PetersenNC.MainTheorem.figure1LadderSameSignature",
+      "PetersenNC.MainTheorem.figure1LadderSameSignature_rfl",
+      "PetersenNC.MainTheorem.isPetersenClassCompSound",
+      "PetersenNC.MainTheorem.isPetersenClassCompSound_rfl",
+      "PetersenNC.MainTheorem.laminarCutEquationSpan",
+      "PetersenNC.MainTheorem.laminarCutEquationSpan_rfl",
+      "PetersenNC.MainTheorem.laminarNonemptyCardLe",
+      "PetersenNC.MainTheorem.laminarNonemptyCardLe_rfl",
+      "PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments",
+      "PetersenNC.MainTheorem.largeCycleAtMostTwoAttachments_rfl",
+      "PetersenNC.MainTheorem.layerPigeonholeAndLemProgress",
+      "PetersenNC.MainTheorem.layerPigeonholeAndLemProgress_rfl",
+      "PetersenNC.MainTheorem.lemNestDifferentCycles",
+      "PetersenNC.MainTheorem.lemNestDifferentCycles_rfl",
+      "PetersenNC.MainTheorem.lemOneExteriorEdge",
+      "PetersenNC.MainTheorem.lemOneExteriorEdge_rfl",
+      "PetersenNC.MainTheorem.markForcingLen4And6",
+      "PetersenNC.MainTheorem.markForcingLen4And6_rfl",
+      "PetersenNC.MainTheorem.markForcingLen8",
+      "PetersenNC.MainTheorem.markForcingLen8_rfl",
+      "PetersenNC.MainTheorem.markForcingLenGe10",
+      "PetersenNC.MainTheorem.markForcingLenGe10_rfl",
+      "PetersenNC.MainTheorem.marksCountBound",
+      "PetersenNC.MainTheorem.marksCountBound_rfl",
+      "PetersenNC.MainTheorem.misEstimatorLeIndicator",
+      "PetersenNC.MainTheorem.misEstimatorLeIndicator_rfl",
+      "PetersenNC.MainTheorem.misExpectedProgress",
+      "PetersenNC.MainTheorem.misExpectedProgress_rfl",
+      "PetersenNC.MainTheorem.misGoodDegreeSum",
+      "PetersenNC.MainTheorem.misGoodDegreeSum_rfl",
+      "PetersenNC.MainTheorem.misPrefixWeightWindow",
+      "PetersenNC.MainTheorem.misPrefixWeightWindow_rfl",
+      "PetersenNC.MainTheorem.misRoundIndependenceAndDecay",
+      "PetersenNC.MainTheorem.misRoundIndependenceAndDecay_rfl",
+      "PetersenNC.MainTheorem.noPortlessComponent",
+      "PetersenNC.MainTheorem.noPortlessComponent_rfl",
+      "PetersenNC.MainTheorem.noShortEvenCycleDensity",
+      "PetersenNC.MainTheorem.noShortEvenCycleDensity_rfl",
+      "PetersenNC.MainTheorem.packingLoadBound",
+      "PetersenNC.MainTheorem.packingLoadBound_rfl",
+      "PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth",
+      "PetersenNC.MainTheorem.parallelNCRoundAndTreeDepth_rfl",
+      "PetersenNC.MainTheorem.perfectMatchingTwoThreeCut",
+      "PetersenNC.MainTheorem.perfectMatchingTwoThreeCut_rfl",
+      "PetersenNC.MainTheorem.petersenClassCutGeTwo",
+      "PetersenNC.MainTheorem.petersenClassCutGeTwo_rfl",
+      "PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge",
+      "PetersenNC.MainTheorem.petersenEightCycleBothHalvesBridge_rfl",
+      "PetersenNC.MainTheorem.petersenForbiddenEdge",
+      "PetersenNC.MainTheorem.petersenForbiddenEdge_rfl",
+      "PetersenNC.MainTheorem.petersenPrescribedEdge",
+      "PetersenNC.MainTheorem.petersenPrescribedEdge_rfl",
+      "PetersenNC.MainTheorem.residueBitConstantOnSegment",
+      "PetersenNC.MainTheorem.residueBitConstantOnSegment_rfl",
+      "PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift",
+      "PetersenNC.MainTheorem.shoreSubstitutionPetersenAndLift_rfl",
+      "PetersenNC.MainTheorem.shortExtPathAndAtMostOne",
+      "PetersenNC.MainTheorem.shortExtPathAndAtMostOne_rfl",
+      "PetersenNC.MainTheorem.signatureCardEq",
+      "PetersenNC.MainTheorem.signatureCardEq_rfl",
+      "PetersenNC.MainTheorem.simpleCycleCutEven",
+      "PetersenNC.MainTheorem.simpleCycleCutEven_rfl",
+      "PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless",
+      "PetersenNC.MainTheorem.simultaneousCertDeletionBridgeless_rfl",
+      "PetersenNC.MainTheorem.singleCertDeletionBridgeless",
+      "PetersenNC.MainTheorem.singleCertDeletionBridgeless_rfl",
+      "PetersenNC.MainTheorem.suppressionMatchingLift",
+      "PetersenNC.MainTheorem.suppressionMatchingLift_rfl",
+      "PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden",
+      "PetersenNC.MainTheorem.theorem1UnconditionalWSPMPrescribedAndForbidden_rfl",
+      "PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore",
+      "PetersenNC.MainTheorem.thinningSurvivalAndExpectedScore_rfl",
+      "PetersenNC.MainTheorem.threeCloseAttachmentsImpossible",
+      "PetersenNC.MainTheorem.threeCloseAttachmentsImpossible_rfl",
+      "PetersenNC.MainTheorem.threeCutUncrossingExact",
+      "PetersenNC.MainTheorem.threeCutUncrossingExact_rfl",
+      "PetersenNC.MainTheorem.threePortTutteAndLift",
+      "PetersenNC.MainTheorem.threePortTutteAndLift_rfl",
+      "PetersenNC.MainTheorem.tutteBergeMultigraph",
+      "PetersenNC.MainTheorem.tutteBergeMultigraph_rfl",
+      "PetersenNC.MainTheorem.tutteSufficiencyMultigraph",
+      "PetersenNC.MainTheorem.tutteSufficiencyMultigraph_rfl",
+      "PetersenNC.MainTheorem.twoPortBothPatternsExist",
+      "PetersenNC.MainTheorem.twoPortBothPatternsExist_rfl",
+      "PetersenNC.MainTheorem.uncrossingReducesCrossings",
+      "PetersenNC.MainTheorem.uncrossingReducesCrossings_rfl",
+      "PetersenNC.MainTheorem.verified_bundle",
+      "PetersenNC.MainTheorem.weightedWalkDPAndK4Witness",
+      "PetersenNC.MainTheorem.weightedWalkDPAndK4Witness_rfl",
+      "PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame",
+      "PetersenNC.MainTheorem.witnessMarkUnionsLaminarAndSame_rfl",
+      "PetersenNC.MainTheorem.witnessOrCycleCertificate",
+      "PetersenNC.MainTheorem.witnessOrCycleCertificate_rfl"
+    ],
+    "decl_counts": {
+      "inductive": 873,
+      "def": 8510,
+      "quot": 4,
+      "thm": 31205,
+      "axiom": 3,
+      "opaque": 29
+    },
+    "total_exported_decls": 40624
+  },
+  "leanchecker_from_export": "Lean default kernel accepts the solution",
+  "leanchecker_paranoid_from_export": "Lean default kernel accepts the solution",
+  "nanoda_bin": "Checked 42460 declarations with no errors",
+  "nanoda_stdout": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 42460 declarations with no errors",
+  "archive_sha256": "8878f78c3fd51871550cca1a58f2b3c612567719ef3f05343c1560af76658f88",
+  "elapsed_seconds": 916.98,
+  "mode": "full-4k-replay"
+}

@@ -1,10 +1,10 @@
 {
-  "title": "Deterministic NC Perfect Matching and Weighted-Spanning Perfect Matchings in Bridgeless Cubic Multigraphs",
+  "title": "Deterministic NC Perfect Matching and Well-Spread Perfect Matchings in Bridgeless Cubic Multigraphs",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-22",
+  "publication_date": "2026-12-23",
   "publisher": "Zenodo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "mit",
   "access_right": "open",
   "creators": [
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "A logspace-uniform deterministic NC algorithm constructs a perfect matching in every bridgeless loopless cubic multigraph. The matching can be chosen to include or avoid one specified edge and to meet every three-edge cut exactly once. Equivalently, its complementary 2-factor crosses every three-edge cut twice. The construction packs short even-cycle deletions certified by walks that tolerate one additional edge failure. When these certificates are scarce, nested cut witnesses force two small shores to agree on feasible matching patterns and connectivity after a single internal edge deletion. Replacing the larger shore by the smaller gives progress without an expansion assumption. Exact prefix counts permit deterministic parallel selection, and a laminar system of cut equations enforces the well-spread condition even for crossing cuts.",
+  "description": "A logspace-uniform deterministic NC algorithm constructs a perfect matching in every bridgeless loopless cubic multigraph. The matching can be chosen to include or avoid one specified edge and to meet every three-edge cut exactly once. Equivalently, its complementary 2-factor crosses every three-edge cut twice. The construction packs short even-cycle deletions certified by walks that tolerate one additional edge failure. When these certificates are scarce, nested cut witnesses force two small shores to agree on feasible matching patterns and connectivity after a single internal edge deletion. Replacing the larger shore by the smaller gives progress without an expansion assumption. Exact prefix counts permit deterministic parallel selection, and a laminar system of cut equations enforces the well-spread condition even for crossing cuts.\n\nCompanion Lean 4 formalization (PetersenNC; Lean 4.35.0, Mathlib rev 56a00585; 16 files, 22,652 lines): 71 closed specification-gate theorems paired with exact native rfl readbacks and a master bundle (143 exported targets) pass an atomic quadruple-kernel replay (cold lake --wfail build with zero warnings, leanchecker --from-export, leanchecker-paranoid --from-export, and independent Rust kernel nanoda_bin checking 42,460 declarations with zero errors over 40,624 top-level leanexport records, including 29 Mathlib/core opaque entries), with 0 sorry, 0 custom axioms, 0 native_decide, and standard axioms [propext, Classical.choice, Quot.sound] only, plus 15 computable solvers passing Lean.isNoncomputable = false and asserted #eval checks. Scope: for each labelled edge of a connected bridgeless loopless cubic multigraph, the Lean 4 development proves the existence of a well-spread perfect matching containing the edge and another avoiding it, together with three-edge-cut uncrossing, laminar cut equations for integer vectors, laminar matching lifts, shore signatures and label- and port-preserving shore substitution, certified deletion and conditional suppression lifts, mark-forcing for all even cycle lengths >= 4 (with nonempty shore and small-cut guards), expander decomposition and fault-tolerant diameter, continuous pairwise-independent residue sampling, weighted walk prefix DP, and conditional maximal independent set round progress. The manuscript supplies the logspace-uniform deterministic NC Boolean circuit construction, polynomial-size and polylogarithmic-depth bounds, multi-component assembly, and the global deterministic selection, packing progress, and reconstruction proofs.",
   "keywords": [
     "perfect matching",
     "Petersen's theorem",
@@ -27,6 +27,7 @@
     "well-spread perfect matching",
     "deterministic NC",
     "parallel graph algorithms",
-    "derandomization"
+    "derandomization",
+    "Lean 4 formalization"
   ]
 }

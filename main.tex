@@ -10,7 +10,7 @@
 \definecolor{pale}{HTML}{EEF6F5}
 \usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
   pdfauthor={Qian Peng and Peiwei Wu},
-  pdftitle={Deterministic NC Perfect Matching and Weighted-Spanning Perfect Matchings in Bridgeless Cubic Multigraphs}]{hyperref}
+  pdftitle={Deterministic NC Perfect Matching and Well-Spread Perfect Matchings in Bridgeless Cubic Multigraphs}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{ink}Deterministic parallel matching in bridgeless cubic multigraphs}
@@ -40,7 +40,7 @@
 \newcommand{\subhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
 \newcommand{\paper}[2]{\href{https://doi.org/#1}{#2}}
 \title{\vspace{-2.7em}\LARGE\bfseries\color{ink}Deterministic NC Perfect Matching and\\[2pt]
-Weighted-Spanning Perfect Matchings in\\[2pt]
+Well-Spread Perfect Matchings in\\[2pt]
 Bridgeless Cubic Multigraphs\vspace{-0.3em}}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 22, 2026}
@@ -49,10 +49,10 @@ Bridgeless Cubic Multigraphs\vspace{-0.3em}}
 \vspace{-1.1em}
 \begin{abstract}
 We give a logspace-uniform deterministic $\NC$ algorithm that constructs a perfect
-matching in every bridgeless loopless cubic multigraph. Starting from
-weight $1/3$ on each edge, we can round to a perfect matching while
-preserving the weight of every three-edge cut. The resulting matching
-meets each such cut exactly once and is called \emph{well-spread}.
+matching in every bridgeless loopless cubic multigraph. The uniform
+fractional matching $x_e=1/3$ has sum one on every three-edge cut.
+We can preserve all these sums simultaneously, obtaining a
+\emph{well-spread} perfect matching that meets each such cut exactly once.
 It can also be required to contain or avoid one specified edge.
 The main difficulty is to reduce many parts of the
 graph simultaneously while preserving bridgelessness. We certify alternating
@@ -100,7 +100,9 @@ Frink's reduction~\cite{frink} underlies the sequential algorithms of
 Biedl, Bose, Demaine and Lubiw~\cite{bbdl}. They obtain $O(n\log^4 n)$
 time in general and linear time in the planar case. Diks and
 Sta\'nczyk~\cite{ds} give an $O(n\log^2 n)$ algorithm for biconnected
-cubic graphs.
+cubic graphs. Gawrychowski and Wasylkiewicz~\cite{gw} find an ordinary
+perfect matching in a bridgeless cubic multigraph in $O(n\log n)$
+sequential time.
 
 For existence, Plesn\'ik's theorem~\cite[Theorem~1]{plesnik}
 allows the deletion of any two edges in the bridgeless cubic case. Deleting
@@ -111,8 +113,10 @@ Norine~\cite{kkn} yields a WSPM by taking the uniform value $1/3$ on
 all edges. In a convex decomposition into perfect matchings, every
 three-edge cut has expected intersection one and each term meets it at
 least once. Each edge has positive probability both of inclusion and of
-exclusion. Boyd, Iwata and Takazawa~\cite{bit} give a cubic-time algorithm
-for a minimum-weight $2$-factor covering all three-edge cuts. Ghanbari and
+exclusion. For graphs with given edge weights, Boyd, Iwata and
+Takazawa~\cite[Corollary~4.3]{bit} find a maximum-weight WSPM in
+$O(n^3)$ time. Its complement is a minimum-weight $2$-factor covering
+all three-edge cuts. Ghanbari and
 \v{S}\'amal obtain $O(n\log^4 n)$ time for finding a WSPM, first in
 $3$-edge-connected cubic graphs~\cite{gs25} and then in all bridgeless
 cubic graphs~\cite{gs26}. Their latter algorithm reduces along two-edge
@@ -163,8 +167,10 @@ one additional edge failure.
 Suppose a maximal packing leaves almost all vertices untouched. Split
 the remainder into expanding pieces and mark vertices that lost edges.
 On a shortest even cycle of unmarked vertices, a failed deletion yields
-a small cut witness. Each witness contains a mark. Witnesses for distinct
-cycles nest or are disjoint, yet a long chain might reuse the same marks.
+a small cut witness. For each half we minimize the number of cut edges
+outside that half, breaking ties by shore size. Each chosen witness
+contains a mark. Those for distinct cycles nest or are disjoint, yet a
+long chain might reuse the same marks.
 Comparing the two halves of each cycle then bounds the cut sizes along
 the chain. Two intervening regions must agree at their boundaries, so
 replacing the larger by the smaller contradicts maximality. The circuits
@@ -286,6 +292,14 @@ inside endpoints in $G[X]$. Record $\pi_X$ and the set
 of resulting partitions after a single internal edge deletion, dropping
 multiplicities. Here $\pi$ uses the same port endpoints throughout.
 \end{enumerate}
+Attach a distinct leaf terminal to the inside endpoint of each port.
+Then $\mathcal M_X$ is exactly the matching pattern of Eppstein and
+Vazirani~\cite[\S~2]{ev}. A matching covering $X$ uses the leaf edges
+of precisely one usable port set, and every usable set arises this way.
+The extra data $\pi_X$ and $\mathcal D_X$ record connectivity before
+and after one internal edge failure so that substitution preserves
+bridgelessness.
+
 With no internal edge, $\mathcal D_X=\varnothing$. With at least one it is
 nonempty, even if it is just $\{\pi_X\}$. This distinction matters when
 comparing models. No component inside $X$, originally or after one
@@ -529,6 +543,11 @@ $C_i$. Each other chosen cycle lies wholly inside or wholly outside
 each witness, since it is edge-disjoint from $F$ and crosses a cut an
 even number of times.
 
+For tight odd cuts, parity determines which uncrossing to use in the
+proof of~\cite[Lemma~3.1]{pw}. Here we must preserve the split of each
+cycle, up to complementation. The positions of the two cycles determine
+the choice.
+
 \begin{lemma}[Nesting across different cycles]\label{lem:nest}
 Let $X,Y$ be chosen witnesses for $C_i,C_j$ respectively, $i\ne j$.
 If $V(C_j)\subseteq X$, then $Y\subsetneq X$. If neither witness contains
@@ -567,7 +586,7 @@ $Y$ splits $C_j$.
 \end{proof}
 
 \subsection{Attachments to a shortest even cycle}\label{sec:attach}
-We next rule out a witness entirely free of marks. The local obstruction
+We next rule out a chosen witness entirely free of marks. The local obstruction
 is that three attachments sufficiently close together yield an even
 cycle shorter than the one just chosen. We formulate the argument
 also for two exceptional edges, as we will need it for a difference
@@ -674,12 +693,13 @@ with $r=2$. Only the singleton remains, with the stated parameters
 by cubicity and~\eqref{eq:triple}.
 \end{proof}
 
-\subsection{Every witness contains a mark}\label{sec:leaf}
-Suppose there is a clean witness. Among all clean chosen witnesses
-take one, $X$, minimal by inclusion. It misses every other chosen cycle.
-Indeed it cannot split one, and containing one would put a strictly
-smaller witness inside it by Lemma~\ref{lem:nest}. Write $C,F$ for
-its own cycle and half, and set
+\subsection{Every chosen witness contains a mark}\label{sec:leaf}
+Suppose some chosen witness $X_i^s$ is clean. Among the clean witnesses
+chosen in Section~\ref{sec:witnesses}, take an inclusion-minimal one $X$.
+It misses every other chosen cycle. Indeed, it cannot split such a cycle,
+and if it contained one, Lemma~\ref{lem:nest} would put both of that
+cycle's chosen witnesses strictly inside $X$. They would be clean as well,
+contrary to minimality. Write $C,F$ for the cycle and half of $X$, and set
 \[
  T=X\cap V(C),\qquad f=|F\cap\bd_H X|.
 \]
@@ -689,9 +709,10 @@ when $C$ was chosen, since none belongs to an earlier cycle.
 Write $t_U,b_U$ for the corresponding parameters. Every edge counted
 in $b_U$ leaves $X$ and lies outside $F$, so $\sum_U b_U\le1$.
 
-A singleton cannot witness failure, since only one of its three incident
-edges can belong to $F$. A clean nonsingleton witness with at most three
-cut edges would be reducible, as $|X|\le4K<P$. Hence
+If $X$ were a singleton, at most one of its three incident edges could
+belong to $F$. This would give $c_F(X)\ge2$. As a clean nonsingleton of
+order at most $4K<P$, $X$ would be reducible if it had at most three
+cut edges. Hence
 \begin{equation}\label{eq:T}
           |\bd_H X|\ge4,\qquad |T|\ge f\ge3.
 \end{equation}
@@ -768,29 +789,40 @@ exactly the positions $0,1,4,5$, with two of each parity.
 All cases contradict the choice of $C$. This proves the mark assertion.
 
 \subsection{Repeated sets of marks force a substitution}\label{sec:repeat}
-Fix a piece with mark set $D$, and put
+Fix a piece with mark set $D$. To count cycles, keep track of the union
+of the two witnesses for each cycle and the marks it contains. Write
 \[
- A_i^s=X_i^s\cap D\quad(s=0,1),\qquad A_i=A_i^0\cup A_i^1.
+ Y_i=X_i^0\cup X_i^1,\quad A_i^s=X_i^s\cap D\quad(s=0,1),\quad
+ A_i=Y_i\cap D=A_i^0\cup A_i^1.
 \]
-Every $A_i^s$ is nonempty. If $A_i,A_j$ intersect, some two witnesses
-meet. Lemma~\ref{lem:nest} puts one cycle, say $C_j$, inside a witness
-of $i$, hence both witnesses of $j$ strictly inside that witness of $i$.
-Neither witness of $j$ can contain $C_i$, since it lies inside a set
-splitting $C_i$. Thus \emph{each} witness of $i$ contains both witnesses
-of $j$ or is disjoint from both, according as it contains or misses $C_j$.
-In particular $A_j\subseteq A_i$.
+Every $A_i^s$ is nonempty by Section~\ref{sec:leaf}.
+
+If $A_i,A_j$ intersect for $i\ne j$, two chosen witnesses meet.
+By Lemma~\ref{lem:nest}, after interchanging
+$i,j$ if necessary, $V(C_j)\subseteq X_i^s$ for some $s$. Applying
+the lemma to both halves of $C_j$ puts $X_j^0$ and $X_j^1$ inside
+$X_i^s$. Neither inner shore can split $C_i$ or contain it, since
+$C_i$ is a different chosen cycle and $X_i^s$ splits it. Thus both
+inner shores miss $C_i$, while the outer witness $X_i^s$ meets it.
+This gives the strict inclusion
+\[
+              Y_j=X_j^0\cup X_j^1\subsetneq X_i^s\subseteq Y_i.
+\]
+In particular $A_j\subseteq A_i$. By Lemma~\ref{lem:nest}, each witness
+of $i$ contains both witnesses of $j$ or is disjoint from both,
+according as it contains or misses $C_j$.
 
 The distinct unions $A_i$ form a laminar family and number at most
 $2|D|$. To see this, add the singleton marks and order by inclusion.
-Every nonsingleton then has at least two children. The indices with a
-fixed union form a chain under the containment relation just proved.
-Indeed their witness unions are strictly nested. Except possibly at the
-innermost index of such a chain, each witness meets the common mark set
-of a smaller index and hence contains both its witnesses. Consequently
+Every nonsingleton then has at least two children. For a fixed mark
+union $A_i$, the corresponding $Y_i$ form a strict chain. For any index
+$i$ except the innermost, choose $j$ with $Y_j\subsetneq Y_i$ in that
+chain. Each witness of $i$ contains a mark of $A_i=A_j$, so it meets
+at least one witness of $j$ and hence contains both. Consequently
 \begin{equation}\label{eq:same}
                   A_i^0=A_i^1=A_i
 \end{equation}
-at every such index.
+at every such outer index.
 
 \subhead{Using both halves of one cycle}
 Assume~\eqref{eq:same}. The symmetric difference
@@ -823,8 +855,8 @@ This gives $16+2+1=19$ as claimed.
 \subhead{Counting the layers}
 For one fixed union, discard the innermost index if needed so that
 \eqref{eq:same} holds throughout. The remaining shores $X_i^0$ form a
-strict chain, since both witnesses at a larger index contain both
-at a smaller one. Subtract its smallest member from every larger
+strict chain, since both witnesses at an outer index strictly contain
+both at each inner index. Subtract its smallest member from every larger
 member. The resulting nonempty sets have strictly increasing orders at
 most $4K$. They are clean, so their actual cuts in $G$ equal their
 cuts in $H$. Each cut has size at most $2\cdot19=38\le b_0$ by
@@ -898,6 +930,11 @@ $2b^2\rho=1/2$ by~\eqref{eq:load}. Summing over rows gives
 \end{equation}
 
 \subhead{Fixing a whole column of bits}
+We fix one bit per row using the pairwise independent residues and
+the search over open cells of Peng and Wu~\cite[Lemma~7.1]{pw}.
+Here prefix counts give the branch probabilities even when a walk
+visits a vertex repeatedly.
+
 First fix all activation bits, then one description bit per active
 row at a time. Given the choices so far, evaluate the conditional
 expectation under independent continuations. For a row at prefix $s_i$
@@ -1120,7 +1157,15 @@ $V\setminus\{u\}$ and cross nothing.
 
 For $x\in\mathbb R^{E(G)}$ write $x(A)=\sum_{e\in A}x_e$. We claim that
 the equations $x(\bd T)=1$ for $T\in\mathcal L$ imply the same equation
-for every three-edge cut. Induct on the number of members of $\mathcal L$
+for every three-edge cut. This is the three-edge-cut case of the
+laminar span principle for tight odd cuts recorded by Svensson and
+Tarnawski~\cite[Lemma~II.2]{st}. The uniform fractional matching has
+full support, and its tight odd cuts are precisely the cuts of size
+three. We follow the uncrossing proof of
+Peng and Wu~\cite[Lemma~3.1]{pw}. Here counting six cut incidences
+eliminates the correction term even for parallel edges.
+
+Induct on the number of members of $\mathcal L$
 crossed by a shore $S$. At zero crossings, maximality gives the claim.
 Otherwise take $T\in\mathcal L$ crossing $S$ and define
 \[
@@ -1204,6 +1249,47 @@ choice of cycle certificates on its examples. It does not generate the
 uniform circuits or verify the asymptotic progress lemma. No part of
 the proof depends on the experiments.
 
+\section*{Formal verification in Lean 4}
+A companion Lean~4 formalization (\texttt{PetersenNC}, Lean~4.35.0,
+Mathlib revision \texttt{56a00585}; 16~files, 22,652~lines) isolates 71
+closed specification-gate theorems behind a pure specification import
+firewall, paired with exact character-for-character native \texttt{rfl}
+readbacks and a master bundle (143 exported targets). All project files
+contain zero \texttt{sorry}, \texttt{admit}, custom axioms,
+\texttt{native\_decide}, \texttt{partial}, or \texttt{opaque}
+declarations, and every exported target depends solely on the standard
+axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. Fifteen executable solvers pass
+\texttt{Lean.isNoncomputable = false} and asserted \texttt{\#eval}
+checks. A single atomic four-kernel replay verified the cold
+\texttt{lake --wfail build PetersenNC} compilation (zero errors and
+zero warnings), both \texttt{leanchecker --from-export} and
+\texttt{leanchecker-paranoid --from-export} over the 40,624 top-level
+\texttt{leanexport} records (including 29~Mathlib/core opaque entries),
+and the independent Rust kernel \texttt{nanoda\_bin}, which checked
+42,460~declarations with zero errors.
+
+For each labelled edge of a connected bridgeless loopless cubic
+multigraph, the Lean~4 development proves the existence of a well-spread
+perfect matching containing that edge and another avoiding it. It
+formalizes three-edge-cut uncrossing, the laminar cut equations for
+integer edge vectors, and matching lifts through a laminar family. It
+also verifies shore signatures and label- and port-preserving shore
+substitution, certified even-cycle deletion and conditional suppression
+lifts, the mark-forcing lemmas for all even cycle lengths $\ell\ge 4$
+(with nonempty shore and small-cut guards), expander decomposition and
+fault-tolerant diameter, continuous pairwise-independent residue
+sampling, weighted walk prefix dynamic programming, and conditional
+progress in a maximal independent set round. The Lean~4 development does
+not formalize the logspace-uniform deterministic $\NC$ Boolean circuit
+family, polynomial-size or polylogarithmic-depth resource bounds,
+multi-component assembly, or the global deterministic selection,
+maximal-packing progress, and reconstruction proofs; those remain
+arguments of this manuscript.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, formulated the cross-domain mathematical transfers and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript preparation and editing.
+
 \begingroup
 \small
 \begin{thebibliography}{99}
@@ -1267,6 +1353,11 @@ Presented at STOC 2016.
 O. Frink, Jr.
 \paper{10.2307/1967699}{A proof of Petersen's theorem}.
 \emph{Annals of Mathematics}, second series, 27(4), 491--493, 1926.
+
+\bibitem{gw}
+P. Gawrychowski and M. Wasylkiewicz.
+\paper{10.4230/LIPIcs.ESA.2024.59}{Finding perfect matchings in bridgeless cubic multigraphs without dynamic (2-)connectivity}.
+In \emph{ESA 2024}, LIPIcs 308, 59:1--59:14, 2024.
 
 \bibitem{gs25}
 B. Ghanbari and R. \v{S}\'amal.
