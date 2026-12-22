@@ -1,0 +1,32 @@
+{
+  "title": "Deterministic NC Perfect Matching and Weighted-Spanning Perfect Matchings in Bridgeless Cubic Multigraphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-22",
+  "publisher": "Zenodo",
+  "version": "1.0.0",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "A logspace-uniform deterministic NC algorithm constructs a perfect matching in every bridgeless loopless cubic multigraph. The matching can be chosen to include or avoid one specified edge and to meet every three-edge cut exactly once. Equivalently, its complementary 2-factor crosses every three-edge cut twice. The construction packs short even-cycle deletions certified by walks that tolerate one additional edge failure. When these certificates are scarce, nested cut witnesses force two small shores to agree on feasible matching patterns and connectivity after a single internal edge deletion. Replacing the larger shore by the smaller gives progress without an expansion assumption. Exact prefix counts permit deterministic parallel selection, and a laminar system of cut equations enforces the well-spread condition even for crossing cuts.",
+  "keywords": [
+    "perfect matching",
+    "Petersen's theorem",
+    "bridgeless cubic multigraphs",
+    "well-spread perfect matching",
+    "deterministic NC",
+    "parallel graph algorithms",
+    "derandomization"
+  ]
+}
