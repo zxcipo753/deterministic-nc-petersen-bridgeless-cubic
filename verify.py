@@ -909,6 +909,253 @@ def mis_tests(C):
     check(C['labelled simple graphs'] == 1100)
 
 
+def crosses(S, T):
+    return bool(S & T and S - T and T - S)
+
+
+def cut_tree(G, root, cuts):
+    """Return the inclusion tree, with cuts oriented away from root."""
+    family = {G.V, *[frozenset({v}) for v in G.V]}
+    family.update(G.V-X if root in X else X for X in cuts)
+    order = sorted(family, key=lambda S: (len(S), sorted(S)))
+    kids = {X: [] for X in order}
+    for X in order[:-1]:
+        kids[next(Y for Y in order if X < Y)].append(X)
+    return kids
+
+
+def bonds(G, k):
+    if G.n <= 15:
+        return {S: B for S, B in shores(G, k)
+                if len(G.components(S)) == len(G.components(G.V-S)) == 1}
+    found = {}
+    for B in combinations(range(len(G.E)), k):
+        parts = G.components(drop=B)
+        if len(parts) == 2 and G.bd(parts[1]) == frozenset(B):
+            found[parts[1]] = frozenset(B)
+    return found
+
+
+def contraction(G, X, kids):
+    blocks = kids[X]+([G.V-X] if X != G.V else [])
+    pi = {v: j for j, Y in enumerate(blocks) for v in Y}
+    labels = [i for i, (u, v) in enumerate(G.E) if pi[u] != pi[v]]
+    H = Graph(len(blocks), [(pi[G.E[i][0]], pi[G.E[i][1]]) for i in labels])
+    check(H.petersen_class(), 'quotient', G.E, X)
+    return H, labels
+
+
+def lifted_cut_solution(G, req, ban, C, four):
+    """Test the two modes separately, using a serial traversal of the cut tree."""
+    u = G.E[req][0]
+    triples = triple_shores(G)
+    order = sorted((G.V-S if u in S else S for S in triples), key=lambda S: (len(S), sorted(S)))
+    family = []
+    for S in order:
+        if all(not crosses(T, S) for T in family):
+            family.append(S)
+    kids = cut_tree(G, u, family)
+    tables = {}
+    for X, children in kids.items():
+        if not children:
+            continue
+        H, lab = contraction(G, X, kids)
+        ext = G.bd(X)
+        bad = set()
+        if ban is not None and ban in lab and ban not in ext:
+            bad.add(ban)
+        for Y in children:
+            if Y in tables:
+                bad.update(G.bd(Y)-tables[Y].keys())
+        local = {}
+        if X == G.V:
+            if four:
+                solutions = [four_core(H, lab.index(req), C)]
+            else:
+                solutions = [next(M for M in H.matchings()
+                                  if not {lab[i] for i in M} & (bad | {req}))]
+        elif bad:
+            check(len(bad) == 1 and not four)
+            C['upward messages'] += 1
+            solutions = [next(M for M in H.matchings()
+                              if not {lab[i] for i in M} & (bad | {p})) for p in ext]
+        else:
+            solutions = [four_core(H, lab.index(p), C) if four else H.one(lab.index(p))
+                         for p in ext]
+        for M in solutions:
+            A = frozenset(lab[i] for i in M)
+            k = next(iter(A & ext)) if ext else None
+            local[k] = (A-ext).union(*(tables[Y][next(iter(G.bd(Y) & A))]
+                                      for Y in children if Y in tables))
+        if ext:
+            check(len(local) >= 3-len(bad))
+        tables[X] = local
+    result = tables[G.V][None]
+    check(G.is_matching(result) and all(len(result & B) == 1 for B in triples.values()))
+    if four:
+        check(req in result and all(not B <= result for B in bonds(G, 4).values()))
+        C['four-bond lifts'] += 1
+    else:
+        check(not result & {req, ban})
+        C['two exclusions'] += 1
+    return result
+
+
+def four_core(G, req, C):
+    """Four-port tables. Small matching calls are made by exhaustive search."""
+    check(all(min(len(S), G.n-len(S)) == 1 for S in triple_shores(G)))
+    cuts = bonds(G, 4)
+    if G.n <= 8:
+        return next(M for M in G.matchings() if req in M and all(not B <= M for B in cuts.values()))
+    u = G.E[req][0]
+    proper = [G.V-X if u in X else X for X in cuts if min(len(X), G.n-len(X)) >= 4]
+    strong = [X for X in proper if all(not crosses(X, Y) for Y in proper)]
+    kids = cut_tree(G, u, strong)
+    tables, groups = {}, {}
+
+    def signature(ports, table):
+        a, *rest = sorted(ports)
+        for b in rest:
+            left = frozenset((a, b))
+            right = ports-left
+            keys = [frozenset()] + [frozenset((x, y)) for x in left for y in right]
+            if all(k in table for k in keys):
+                return (left, right), {k: table[k] for k in keys}
+        raise AssertionError(('missing square', G.E, ports, table))
+
+    for X, children in kids.items():
+        if not children:
+            continue
+        ext = G.bd(X)
+        outside = G.V-X
+        parts = children+([outside] if outside else [])
+        displayed = [Y for Y in proper if Y < X and Y not in strong
+                     and not any(Y <= B for B in children)]
+        local = {}
+
+        def lift(A):
+            return (A-ext).union(*(tables[Y][G.bd(Y) & A] for Y in children if Y in tables))
+
+        if displayed:
+            # Reconstruct the cyclic order from the equivalence classes.
+            by_key = {}
+            for v in G.V:
+                key = tuple(v in Y for Y in displayed)
+                by_key.setdefault(key, set()).add(v)
+            beads = [frozenset(S) for S in by_key.values()]
+            start = outside if outside else next(S for S in beads if u in S)
+            ring_order = [start]
+            check(start in beads and len(beads) >= 4)
+            while len(ring_order) < len(beads):
+                A = ring_order[-1]
+                ring_order.append(next(B for B in beads if B not in ring_order and G.bd(A) & G.bd(B)))
+            links = [G.bd(B) & G.bd(ring_order[(j+1) % len(beads)]) for j, B in enumerate(ring_order)]
+            check(all(len(J) == 2 for J in links))
+            check(all(sum(J <= G.bd(Y) for J in links) == 2 for Y in displayed))
+            C['rings'] += 1
+            if outside:
+                C['open rings'] += 1
+            # Exhaust finite ring assignments, allowing at most one double link.
+            pats = [frozenset()] + links + [frozenset(p) for p in product(*map(sorted, links))]
+            for A in pats:
+                more = set()
+                for Y in ring_order[bool(outside):]:
+                    P = A & G.bd(Y)
+                    if Y in tables:
+                        if P not in tables[Y]:
+                            break
+                    else:
+                        check(len(Y) == 2)
+                        if not P:
+                            more.update(i for i, (v, w) in enumerate(G.E) if {v, w} <= Y)
+                        elif len(P) != 2 or len(set().union(*(G.E[i] for i in P)) & Y) != 2:
+                            break
+                else:
+                    if outside or req in A | more:
+                        local[A & ext] = lift(A | more)
+        else:
+            # Replace each four-port child by its two-vertex representative.
+            def trial(split, force):
+                ends, extra = {}, []
+                for Y in parts:
+                    if len(Y) == 1:
+                        for e in G.bd(Y):
+                            ends[next(iter(Y)), e] = (Y, 0)
+                    else:
+                        a, b = split if Y == outside else groups[Y]
+                        extra.append(((Y, 0), (Y, 1)))
+                        for v in Y:
+                            for w, e in G.adj[v]:
+                                if w not in Y:
+                                    ends[v, e] = (Y, int(e in b))
+                lab = [j for j, (v, w) in enumerate(G.E) if (v, j) in ends]
+                pairs = [(ends[v, j], ends[w, j]) for j in lab for v, w in [G.E[j]]]+extra
+                names = {z: i for i, z in enumerate(dict.fromkeys(z for P in pairs for z in P))}
+                H = Graph(len(names), [(names[v], names[w]) for v,w in pairs])
+                check(H.petersen_class(), 'split fails', G.E, X, split)
+                M = H.one(lab.index(force) if force is not None else len(pairs)-1)
+                A = frozenset(lab[i] for i in M if i < len(lab))
+                local[A & ext] = lift(A)
+            if not outside:
+                trial(None, req)
+            else:
+                for a, b in permutations(sorted(ext), 2):
+                    L = frozenset((a, b))
+                    trial((L, ext-L), a)
+                trial((L, ext-L), None)
+                C['split trials'] += 13
+        if outside:
+            groups[X], tables[X] = signature(ext, local)
+            C['four-port tables'] += 1
+        else:
+            ans = local[frozenset()]
+            check(G.is_matching(ans) and req in ans and all(not B <= ans for B in cuts.values()))
+            return ans
+    raise AssertionError('missing root')
+
+
+def bond_tests(C):
+    for n in (2, 4, 6):
+        for G in cubic_generator(n):
+            if not G.petersen_class():
+                continue
+            for a, b in combinations(sorted(G.M), 2):
+                lifted_cut_solution(G, a, b, C, False)
+            for e in sorted(G.M):
+                lifted_cut_solution(G, e, None, C, True)
+    W = make(ring(8)+[(i, i+4) for i in range(4)])
+    B = bonds(W, 4)
+    avoiding = [M for M in W.matchings() if not {8, 10} & M]
+    check(len(avoiding) == 2 and all(M in B.values() for M in avoiding))
+    check(all(len(M & F) == 1 for M in avoiding for F in triple_shores(W).values()))
+    C['sharpness witnesses'] += len(avoiding)
+    # A four-edge cut need not be a bond. Every single rim edge forces the others.
+    doubled = make(ring(8)+ring(8)[::2])
+    singles = frozenset(range(1, 8, 2))
+    check(singles == doubled.bd({0, 1, 4, 5}) and singles not in bonds(doubled, 4).values())
+    check(all(M == singles for M in doubled.matchings() if M & singles))
+    for i in singles:
+        check(lifted_cut_solution(doubled, i, None, C, True) == singles)
+    # Opposite ports go to the same neighboring square.
+    def chain(k):
+        return (sum((ring(4, 4*j) for j in range(k)), []) +
+                [(4*j+1+2*t, 4*((j+1)%k)+2*t) for j in range(k) for t in (0, 1)])
+    def insert_square(E, a, b):
+        n = max(max(e) for e in E)+1
+        B = [a, b, n, n+1]
+        ends = [x+y-v for v in (a, b) for x, y in E if v in (x,y) and {x,y} != {a, b}]
+        return ([e for e in E if not {a, b} & set(e)]
+                + list(zip(B, B[1:]+B[:1])) + list(zip(B, ends)))
+
+    P = insert_square(petersen(), 0, 1)
+    for E in (W.E, P, insert_square(P, 0, 1), prism(5), ring(12)+[(i, i+6) for i in range(6)], chain(4), petersen(),
+              expand_triangle(prism(5), 0), splice(prism(5), petersen(), 0, 1)):
+        G = make(E)
+        for a in (0, len(E)//2, len(E)-1):
+            lifted_cut_solution(G, a, None, C, True)
+            lifted_cut_solution(G, a, (a+1) % len(E), C, False)
+
+
 def main():
     suites = (
         (residue_tests, ('threshold vectors', 'open cells', 'pair marginals')),
@@ -922,6 +1169,8 @@ def main():
                       'three cuts', 'alternating deletions', 'smoothing lifts', 'simple 8 remaining')),
         (named_runs, ('hypohamiltonian deletions', 'simultaneous choices', 'suppressions',
                       'forbidden outputs', 'crossing graph selections', 'MIS rounds')),
+        (bond_tests, ('two exclusions', 'four-bond lifts', 'sharpness witnesses',
+                      'upward messages', 'four-port tables', 'rings', 'open rings', 'split trials')),
         (k6, ('K6 nonempty faces', 'K6 uncrossings', 'support loss faces')),
     )
     for suite, required in suites:

@@ -28,6 +28,7 @@
 \clubpenalty=10000
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\NC}{\mathsf{NC}}
 \newcommand{\polylog}{\operatorname{polylog}}
 \newcommand{\bd}{\delta}
@@ -39,44 +40,53 @@
 \newcommand{\cutvec}{\chi}
 \newcommand{\subhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
 \newcommand{\paper}[2]{\href{https://doi.org/#1}{#2}}
-\title{\vspace{-2.7em}\LARGE\bfseries\color{ink}Deterministic NC Perfect Matching and\\[2pt]
+\title{\vspace{-2.5em}\LARGE\bfseries\color{ink}Deterministic NC Perfect Matching and\\[2pt]
 Well-Spread Perfect Matchings in\\[2pt]
-Bridgeless Cubic Multigraphs\vspace{-0.3em}}
+Bridgeless Cubic Multigraphs\vspace{-0.4em}}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 22, 2026}
+\date{December 22, 2026; expanded December 25, 2026}
 \begin{document}
 \maketitle
 \vspace{-1.1em}
 \begin{abstract}
-We give a logspace-uniform deterministic $\NC$ algorithm that constructs a perfect
-matching in every bridgeless loopless cubic multigraph. The uniform
-fractional matching $x_e=1/3$ has sum one on every three-edge cut.
-We can preserve all these sums simultaneously, obtaining a
-\emph{well-spread} perfect matching that meets each such cut exactly once.
-It can also be required to contain or avoid one specified edge.
-The main difficulty is to reduce many parts of the
-graph simultaneously while preserving bridgelessness. We certify alternating
-deletions on short even cycles by walks that tolerate one further edge
-failure. When too few such certificates are available, small cuts witnessing
-failure force two regions with identical matching and connectivity data at
-their boundaries. Substituting one region for the other gives progress.
-A parallel packing procedure uses counts of walks with prescribed prefixes.
-Finally, a laminar family of cut equations enforces the well-spread condition,
-including at crossing cuts.
+In every bridgeless loopless cubic multigraph, logspace-uniform
+deterministic $\NC$ constructs a perfect matching meeting each three-edge
+cut once and each four-edge bond in zero or two edges, with any one
+edge required or forbidden. Here a bond is an inclusion-minimal nonempty cut.
+For the three-edge condition alone we can forbid any two edges.
+An eight-vertex example rules out that guarantee for both conditions together.
+The circuits have polynomial size and polylogarithmic depth and use no
+matching oracle. Known sequential algorithms take
+$O(n\log^4 n)$ time for the three-edge condition without prescriptions
+and $O(n^3)$ time for the joint conditions with one required edge.
+Avoiding a specified matching of unrestricted size is equivalent under
+$\NC$ reductions to general perfect matching, even on simple cubic
+hosts with no cut of size at most four separating two sets of order
+at least three.
+
+The main step is to pack local reductions that preserve bridgelessness.
+We certify alternating deletions by short walks that tolerate one further
+edge failure. When too few deletions are available, nested cut witnesses
+force two small regions with interchangeable boundaries. Exact prefix
+counts let us pack the reductions without listing all certificates.
+We then combine matchings across three-edge cuts and handle crossing
+four-edge bonds by composing tables of feasible port pairs around a cycle.
 \end{abstract}
 
 \section*{Introduction}
-Petersen's theorem guarantees a perfect matching in a bridgeless cubic
-graph~\cite{petersen}. How much of the graph can one simplify at once
-without losing that guarantee? A single reduction can check the entire graph
-for a new bridge. Many reductions that pass this test individually can
-destroy one another's alternate routes. We give a local test and prove that
-it allows enough simultaneous progress for a deterministic parallel algorithm.
+Petersen's theorem guarantees a perfect matching in every bridgeless
+cubic graph~\cite{petersen}. A single reduction can check the entire
+graph for a new bridge. Many reductions that pass this test individually
+can destroy one another's alternate routes. How much can one safely
+simplify in parallel? We give a local test and prove that every maximal
+packing of the resulting reductions removes an inverse-polylogarithmic
+fraction of the vertices.
 
-Write $\bd_G S$ for the set of edges with exactly one endpoint in $S$.
-Edges have distinct labels, including parallel copies. A perfect matching
-$M$ is \emph{well-spread} (a WSPM) if $|M\cap\bd_G S|=1$ whenever
-$|\bd_G S|=3$~\cite{gs25,gs26}.
+Write $\bd_G S$ for the edges with exactly one endpoint in $S$.
+Parallel copies have distinct labels. A perfect matching $M$ is
+\emph{well-spread} (a WSPM) if $|M\cap\bd_G S|=1$ whenever
+$|\bd_G S|=3$~\cite{gs25,gs26}. Thus rounding the fractional perfect
+matching $x_e=1/3$ to $M$ preserves every three-edge cut sum.
 
 \begin{theorem}[Deterministic parallel Petersen theorem]\label{thm:main}
 There is a logspace-uniform family of deterministic Boolean circuits of
@@ -85,15 +95,35 @@ cubic multigraph, outputs a perfect matching. It can output a WSPM, and in
 either case one specified edge may be required or forbidden.
 \end{theorem}
 
-The complementary $2$-factor of a WSPM uses two edges of every three-edge
-cut. The weights in the rounding interpretation are fixed. The input
-has no edge costs. No assumption on expansion, girth, genus or treewidth
-is needed.
-The theorem is a promise search result. It does not settle matching in
-arbitrary cubic graphs with bridges or in general nonbipartite graphs.
-Indeed a bridge in a cubic graph cuts off an odd number of vertices and
-must occur in every perfect matching. Two such obligations at a vertex
-are incompatible.
+Two strengthenings address different constraints. Theorem~\ref{thm:two}
+allows a WSPM to avoid any two labels. We anchor one exclusion at
+the root of a tree of cuts. The other rules out at most one of the
+three choices at each successive cut. Theorem~\ref{thm:four} keeps
+the single-edge option and ensures that the complementary $2$-factor
+meets every three- and four-edge bond. An eight-vertex graph shows
+that these two strengthenings cannot in general be combined.
+Theorem~\ref{thm:boundary} places a limit on what one can expect
+from excluding many labels. Even deciding whether a perfect matching
+avoids a given matching of unrestricted size would give general perfect
+matching decision in the same parallel model. This holds when all
+perfect matchings of the host already obey both cut conditions.
+
+A \emph{bond} is an inclusion-minimal nonempty cut. In a connected
+graph this means that each shore induces a connected graph.
+Every three-edge cut here is a bond. Otherwise it would contain a
+two-edge cut, and their symmetric difference would be a one-edge cut.
+A four-edge cut, however, can be the disjoint union of two two-edge cuts.
+This distinction is necessary even with a single prescription.
+On an eight-cycle double every other edge. Requiring one of the four
+single edges forces all four into the matching. They form a cut,
+but any two of them already disconnects the graph.
+
+The constructive guarantees need neither costs nor an expansion promise.
+Our bounds concern
+parallel depth and polynomial total size. They give no near-linear work
+bound. For cubic graphs with bridges, every bridge cuts off an odd
+number of vertices in its component and is compulsory in a perfect
+matching. Two such obligations at a vertex are incompatible.
 
 \subhead{Related work}
 Frink's reduction~\cite{frink} underlies the sequential algorithms of
@@ -104,31 +134,49 @@ cubic graphs. Gawrychowski and Wasylkiewicz~\cite{gw} find an ordinary
 perfect matching in a bridgeless cubic multigraph in $O(n\log n)$
 sequential time.
 
-For existence, Plesn\'ik's theorem~\cite[Theorem~1]{plesnik}
-allows the deletion of any two edges in the bridgeless cubic case. Deleting
-the two other edges at a vertex forces the remaining one.
+For ordinary matchings the two-edge exclusion property goes back
+to Sch\"onberger~\cite[Theorem~4.1]{ks} and is the cubic case of
+Plesn\'ik's theorem~\cite[Theorem~1]{plesnik}. Biedl et al.~\cite{bbdl}
+use this freedom for ordinary matchings, including in graphs whose
+bridge tree is a path. The fractional argument of Kaiser, Kr\'al' and
+Norine~\cite{kkn} gives two-edge avoidance even for a WSPM. In a
+convex decomposition of the uniform vector into perfect matchings,
+every three-edge cut has expected intersection one and every term
+meets it at least once. The expected number of matched labels among
+two specified ones is $2/3$, so a positive-weight term avoids both.
+This proof gives no parallel procedure for choosing a term.
 
-The fractional matching argument of Kaiser, Kr\'al' and
-Norine~\cite{kkn} yields a WSPM by taking the uniform value $1/3$ on
-all edges. In a convex decomposition into perfect matchings, every
-three-edge cut has expected intersection one and each term meets it at
-least once. Each edge has positive probability both of inclusion and of
-exclusion. For graphs with given edge weights, Boyd, Iwata and
-Takazawa~\cite[Corollary~4.3]{bit} find a maximum-weight WSPM in
-$O(n^3)$ time. Its complement is a minimum-weight $2$-factor covering
-all three-edge cuts. Ghanbari and
-\v{S}\'amal obtain $O(n\log^4 n)$ time for finding a WSPM, first in
-$3$-edge-connected cubic graphs~\cite{gs25} and then in all bridgeless
-cubic graphs~\cite{gs26}. Their latter algorithm reduces along two-edge
-cuts and glues solutions in reverse order. We must handle long chains
-of cuts in parallel and make progress even where no small shore is available.
+Boyd, Iwata and Takazawa~\cite[Corollary~4.3]{bit} find a maximum-weight
+WSPM in $O(n^3)$ time, which also gives two-edge avoidance by penalizing
+the two labels. Without weights, Ghanbari and \v{S}\'amal give an
+$O(n\log^4 n)$ sequential construction, first for $3$-edge-connected
+cubic graphs~\cite{gs25} and then for all bridgeless cubic
+multigraphs~\cite[Theorem~1]{gs26}. The latter algorithm reduces
+along two-edge cuts and glues the pieces in reverse order. Its
+prescribed-edge routines for $3$-edge-connected pieces are
+Theorem~10 and Corollary~11 of~\cite{gs26}.
+
+Kaiser and \v{S}krekovski~\cite{ks} proved that a $2$-factor can
+meet all three- and four-edge bonds and omit a specified edge.
+Boyd, Iwata and Takazawa~\cite[Theorem~5.4 and Corollary~5.5]{bit}
+give an $O(n^3)$ algorithm. Their recursion splits off a minimal
+four-edge shore and adapts the next graph to its feasible pairs.
+We use the cyclic structure of interlaced cuts from~\cite{ks}
+to fix the entire decomposition before computing any matching.
+Only one of three partitions needs to be communicated up a four-edge
+boundary, even when the decomposition has linear height.
 
 For general graphs, Karp, Upfal and Wigderson~\cite{kuw} and Mulmuley,
 Vazirani and Vazirani~\cite{mvv} gave randomized parallel algorithms.
 The deterministic quasi-$\NC$ results of Fenner, Gurjar and
 Thierauf~\cite{fgt} and Svensson and Tarnawski~\cite{st} concern
-bipartite and general graphs, respectively. Dahlhaus and
-Karpinski~\cite{dkreg,dkdense} established the hardness of unrestricted
+bipartite and general graphs, respectively. For general simple graphs with polynomially bounded integer costs,
+Peng and Wu~\cite[Theorems~1--2]{pw} give quasi-$\NC^2$ for
+minimum-cost perfect matching. For a supplied matching, their polynomial-size $\NC^3$
+search returns one minimum-cost simple augmentation or certifies
+maximum cardinality. It assumes zero cost on matched edges and positive
+polynomially bounded integer costs on new edges. Dahlhaus and
+Karpinski~\cite{dkdense,dkreg} established the hardness of unrestricted
 cubic matching under $\mathsf{AC}^0$ reductions and studied parallel
 construction in dense graphs. Sharan and Wigderson~\cite{sw} gave
 a deterministic parallel algorithm for bipartite cubic graphs.
@@ -137,7 +185,7 @@ $\NC$ for bipartite matching. Other $\NC$ constructions include those
 of Anari and Vazirani~\cite{av} for planar graphs and Eppstein and
 Vazirani~\cite{ev} for graphs excluding a fixed one-crossing minor.
 
-For regular graphs, Peng and Wu~\cite[Theorem~6]{pw} give a parallel
+For simple regular graphs of even order, Peng and Wu~\cite[Theorem~6]{pw} give a parallel
 construction under inverse-polylogarithmic normalized edge expansion
 and a lower bound of the degree on every odd cut. In degree three the
 odd-cut bound follows from bridgelessness. Expansion can still be
@@ -145,8 +193,13 @@ arbitrarily poor. We use expansion only for an existence argument on
 pieces of a residual graph. Section~\ref{sec:parallel} adapts the
 proposal method of~\cite{pw} to descriptions with repeated visits to the
 same vertex. We give all arguments needed here, including the selection
-procedures. The construction uses no bipartite matching oracle, Pfaffian
-method or parallel flow subroutine.
+procedures. In particular the proof is independent of the matching algorithms
+in~\cite{cggrt,pw}. It uses no matching or flow oracle.
+
+The companion Lean~4 development proves existence with one prescribed
+or forbidden label for connected inputs in Theorem~\ref{thm:main}.
+The circuit bounds, both strengthenings and the reduction for
+unrestricted exclusions are proved here on paper.
 
 \subhead{Why a second kind of reduction is needed}
 Delete one alternating half of an even cycle. The retained half pairs all
@@ -178,8 +231,11 @@ never compute the pieces or the greedy sequence of shortest cycles.
 
 \section{Local reductions and their inverses}\label{sec:local}
 Let $n$ be the initial order, $N=n+2$ and $h=\lceil\log_2 N\rceil$.
-We keep these parameters fixed. The input may be given by a list of
-labelled edges with endpoints in $[n]$. All degrees and cut sizes count
+We keep these parameters fixed. The $3n/2$ positions of the input edge list
+are the labels. Endpoints in $[n]$ and the optional prescribed labels
+use $O(h)$ bits each. The output is an incidence bit per input position.
+We use bounded-fan-in Boolean circuits. Invalid inputs are outside the
+promise, and an empty graph needs no output bits. All degrees and cut sizes count
 multiplicity. A cycle is simple, with a parallel pair allowed as a cycle
 of length two. A \emph{shore} is a nonempty proper vertex set. Unless
 a subscript is needed, $\bd$ refers to the current graph. We work in each
@@ -187,6 +243,10 @@ connected component separately. A three-edge cut can split only one
 component, since every nonempty cut has size at least two.
 
 \subsection{Small instances and one prescribed edge}\label{sec:small}
+We first construct an ordinary matching with a specified label.
+Section~\ref{sec:spread} then imposes the three-edge equations on the original graph.
+Intermediate reductions need preserve only the ordinary matching problem.
+
 We use a polynomial-time routine on graphs of polylogarithmic order.
 We recall the alternating-forest proof of Edmonds' algorithm~\cite{ed},
 including the sufficiency direction of Tutte's criterion~\cite{tutte},
@@ -237,7 +297,8 @@ each from $S\cup\{u,v\}$, so
 The count $o(J-S)$ has the parity of $|S|$, since $|V(J)|$ is
 even. Hence $o(J-S)\le |S|$. Append $uv$ to a perfect matching of $J$.
 To forbid $uv$, require another labelled edge at $u$. In a large graph we
-protect the two endpoints of a required edge until the local solver applies.
+protect both endpoints until the local solver applies. We allow up to
+four protected vertices for the application in Section~\ref{sec:two}.
 
 \subsection{Small shores and boundary signatures}\label{sec:shore}
 Fix the integer bounds
@@ -417,12 +478,15 @@ footprint size is
 Pack reductions with disjoint footprints, each avoiding the protected
 vertices. First do the shore reductions. Their exteriors at the ports
 are untouched by all other reductions, and all certificates survive.
+Indeed the shore operations can be checked in any serial order. Every
+later interior and its incident ports are intact, and the signature
+of a copied model depends only on its stored interior and port ends.
 Now delete the chosen halves simultaneously. Every bypass avoids all
 other deleted halves, so the rerouting argument still works for a
 single failure anywhere. The retained halves again pair all vertices
 to be suppressed. Suppress them together and save the inverse maps.
-At least one vertex disappears per reduction, and a protected edge
-survives unchanged in both directions.
+At least one vertex disappears per reduction, and every edge whose endpoints are protected
+survives with its matched status unchanged in both directions.
 
 To find the paths, direct each surviving edge both ways. An arc
 entering a degree-two vertex has a unique successor leaving by the
@@ -445,7 +509,7 @@ Section~\ref{sec:batch} cover $\Omega(m/h)$ vertices. In particular
 there are $\Omega(m/(h b_*))$ packed reductions.
 \end{lemma}
 
-Let $B$ be the union of the packed footprints and the at most two
+Let $B$ be the union of the packed footprints and the at most four
 protected vertices, and put $Z=N_G[B]$. In $G-Z$, repeatedly split a
 piece along any cut of size less than $1/k$ times the smaller side's
 order. At termination every piece $H$, including any singleton, satisfies
@@ -507,8 +571,10 @@ $A=1+2L(Q+2)$. Equations~\eqref{eq:marks} and~\eqref{eq:count} then give
 \end{equation}
 For instance $h^2\ge 2^{16}(Q+2)$ makes the last term at most $m/2$.
 Thus $|B|\ge |Z|/4=\Omega(m/h)$ with an absolute constant.
-Subtracting at most two protected vertices is negligible since
-$m>2P=\Omega(h^5)$ and $h^2\gg Q$ in this range. Division by $b_*$
+In fact $|B|\ge m/[56(1+3A)]$.
+For fixed $Q$ this lower bound tends to infinity with $h$ since
+$m>2P$. Subtracting at most four protected vertices preserves the bound
+up to an absolute factor. Division by $b_*$
 proves the second assertion once the cycle bound is established.
 
 \subsection{Small witnesses and uncrossing}\label{sec:witnesses}
@@ -529,7 +595,11 @@ grows by a factor at least $1+1/(6k)$. Below this threshold the ball
 gains at least one vertex per step until it exhausts its component.
 After $2kq+12kh+2$ steps it has either exhausted its component or exceeded
 half the piece, since $(1+1/(6k))^{12k}>2$. Two balls grown from connected
-vertices then intersect, and twice the radius is at most $R$.
+vertices then intersect. In particular all the needed walks have length
+at most
+\[
+          R_0=2\big(2k(L+1)+12kh+2\big)\le R.
+\]
 Taking first paths and then a path for each additional failure would
 give a certificate supported in $H$, contrary to maximality. Thus each
 half has a witness.
@@ -592,9 +662,11 @@ cycle shorter than the one just chosen. We formulate the argument
 also for two exceptional edges, as we will need it for a difference
 of witnesses.
 
-Fix $C=C_i$ of length $\ell$. In this subsection consider only clean
-vertices present when $C$ was chosen. Let $U$ be a connected induced
-set disjoint from \emph{every} chosen cycle, with $t$ edges to $C$ and
+Fix $C=C_i$ of length $\ell$. All paths used to contradict minimality
+must use clean vertices still available when $C$ was chosen. We count
+exits in the full graph $G$, including exits to earlier cycles or marks.
+Let $U$ be a nonempty set of clean vertices in $H$ inducing a
+connected graph and disjoint from \emph{every} chosen cycle, with $t$ edges to $C$ and
 $b\le2$ edges to the rest of the graph outside $U\cup V(C)$. All its
 vertices are still present at termination, so $G[U]$ has no even cycle
 of length at most $L$. The density estimate gives
@@ -706,6 +778,7 @@ contrary to minimality. Write $C,F$ for the cycle and half of $X$, and set
 Each component $U$ of $H[X\setminus V(C)]$ satisfies the hypotheses of
 Section~\ref{sec:attach}. In particular its vertices were available
 when $C$ was chosen, since none belongs to an earlier cycle.
+Cleanness gives $G[U]=H[U]$.
 Write $t_U,b_U$ for the corresponding parameters. Every edge counted
 in $b_U$ leaves $X$ and lies outside $F$, so $\sum_U b_U\le1$.
 
@@ -884,7 +957,9 @@ object. Suppose that in deterministic $\NC$ one can decode a valid
 description, including its footprint, and count the valid descriptions
 extending a given prefix whose footprints avoid an arbitrary given set.
 Then a maximal family of objects with pairwise disjoint footprints can be
-found in deterministic $\NC$. The construction preserves logspace uniformity.
+found in deterministic $\NC$. The construction preserves logspace uniformity
+given logspace-computable bounds for the padded lengths, footprint sizes
+and universe size.
 \end{lemma}
 \begin{proof}
 Fix the forbidden set $B$ consisting of elements already used. Write
@@ -943,9 +1018,9 @@ $q_i=D_i(s_i1)/D_i(s_i)$, and its conditional membership probability
 at $v$ is $D_{iv}(s_i)/D_i(s_i)$. For activation take $q_i=\rho$.
 The expected score uses only single-row probabilities and products of
 probabilities from two different rows, by expanding each intersection
-as a sum over elements. Inactive rows contribute zero. No conditional
-calculation needs a zero denominator, since a branch of probability
-zero is never selected.
+as a sum over elements. Inactive rows contribute zero. For a zero count use a dummy denominator of one and mask the
+state out. Indeed a zero-probability bit is never selected, even when
+$q_i$ is zero or one.
 
 Index the rows by distinct integers $1,\ldots,r$. For independent
 continuous uniform $X,Y$ on $[0,1)$, set
@@ -1068,7 +1143,10 @@ $s$ in parallel, multiply over $e$, and sum over outer indices. This
 uses polynomial size and polylogarithmic depth even if the $R$ time
 steps are unrolled. Repeated labels need no special treatment. The
 products count descriptions, and the exclusions in the lemma count
-vertices of the resulting footprints.
+vertices of the resulting footprints. Step restrictions use the port code
+at the \emph{departing} vertex $x$, so the two directions of one label
+may be treated differently. Even intermediate masses count partial
+encodings of length $O(p)$ and have $O(p+1)$ bits.
 
 \subhead{Number of rounds and uniformity}
 Lemma~\ref{lem:progress} gives a decrease of at least
@@ -1079,10 +1157,22 @@ components. Run the inverse maps in reverse round order, expanding
 suppressed paths before undoing substitutions. The matching on the
 original graph uses the protected edge if one was specified.
 
+There is some slack in the search bounds. One may restrict shore
+enumeration to $38$ ports and use $R_0$ in place of $R$. Indeed the only
+shores needed in the progress proof have two or three ports or arise
+as differences in Section~\ref{sec:repeat}, and the proof of witness
+existence uses only walks of length at most $R_0$. With these restrictions
+$P,R_0=O(h^5)$, so both the footprint bound and the padded description
+length are $O(h^{11})$. This gives $O(h^{13})$ reduction rounds.
+Each round itself contains parallel packing and local computations.
+
 The constants in the progress bound are absolute and very large.
 For the finite initial orders below the absorption threshold
 in~\eqref{eq:absorb}, use Section~\ref{sec:small} on the entire input.
-This is a finite exception in the depth bound. In the other cases,
+This is a finite exception in the depth bound.
+The cutoff can be a fixed constant of the generator. Equivalently one
+can use the explicit test $h^2\ge 2^{16}(Q+2)$ above and a fixed larger
+threshold if needed to absorb four protected vertices. In the other cases,
 an invocation of that sequential routine has only polylogarithmic
 input length, even with original labels. One can unroll a deterministic
 polynomial-time machine on this length, using a layer per step and
@@ -1106,8 +1196,8 @@ the resource bounds self-contained.
 
 \subhead{Deterministic maximal independent set}
 Consider an explicit simple graph with a polynomial number of vertices.
-Use the marking method of Luby~\cite{luby}. Take isolates into the
-independent set and remove them. In a round with $M>0$ edges write $d_v$
+Use the marking method of Luby~\cite{luby}. At the start of every round add all isolates to the
+independent set and remove them. With $M>0$ remaining edges write $d_v$
 for the current degrees. Order vertices by increasing degree, breaking
 ties by increasing label, and orient each edge towards higher priority.
 Consider pairwise independent marks $Z_v$ of marginal probability
@@ -1201,7 +1291,9 @@ node $X$ contract its children to vertices. If $X\ne V$, contract
 $V\setminus X$ to one additional exterior vertex. Drop loops, retaining
 all labels between distinct parts. The resulting quotient is cubic,
 since each part has precisely three outgoing edges, and it is connected
-and bridgeless since every cut lifts.
+and bridgeless since every cut lifts. It has no three-edge cut with
+at least two vertices on each side. Such a cut would lift to a union
+of children compatible with the entire family, yet missing from it.
 
 Solve all quotients in parallel. For the root quotient take a matching
 with the required edge if specified. This edge is present since
@@ -1225,70 +1317,596 @@ equations, at every three-edge cut. To forbid an edge, require a
 different labelled edge at the same endpoint throughout. This completes
 the proof of Theorem~\ref{thm:main}.\hfill$\square$
 
-\section*{Finite checks}
-The accompanying program checks small instances independently of the
-asymptotic argument. It enumerates labelled loopless cubic multigraphs
-on two, four and six vertices and labelled simple cubic graphs on eight
-vertices. On connected bridgeless inputs through order six and a
-deterministic sample at order eight it compares cut enumerations,
-tests prescribed quotient lifts and checks alternating deletions against
-a bridge search. On the remaining connected bridgeless eight-vertex
-inputs it tests edge coverage by enumerated well-spread matchings.
-Other examples exercise disconnected shores, the two signatures in
-Figure~\ref{fig:ladder}, simultaneous suppression and crossing cuts.
+\subsection{Avoiding two edge labels}\label{sec:two}
 
-The program integrates the cells of~\eqref{eq:bits} with rational
-arithmetic for finite threshold vectors, checks conditional scores on
-explicit footprint families, and tests maximal independent sets on all
-labelled simple graphs through order five. For one deleted edge in $K_4$
-it compares weighted prefix counts against explicit walk tuples, including
-repeated labels and inactive slots. A separate check enumerates
-tight odd-cut identities on faces for $K_6$. These are finite consistency
-tests. The program uses exhaustive local matching search and a greedy
-choice of cycle certificates on its examples. It does not generate the
-uniform circuits or verify the asymptotic progress lemma. No part of
-the proof depends on the experiments.
+\begin{theorem}[Two exclusions]\label{thm:two}
+Under the hypotheses of Theorem~\ref{thm:main}, a WSPM avoiding any
+two given edge labels can be constructed in logspace-uniform
+deterministic $\NC$.
+\end{theorem}
+\begin{proof}
+For ordinary matchings protect the endpoints of both labels.
+Section~\ref{sec:parallel} applies unchanged, since the progress proof
+allows four protected vertices. In the final cubic graph $J$ of a
+component delete its forbidden set $D$, of size at most two. For every
+vertex set $S$, each odd component of $(J-D)-S$ had at least three
+exits in $J$. At most $2|D|$ incidences were lost, whence
+\[
+       3o((J-D)-S)\le 3|S|+2|D|\le 3|S|+4 .
+\]
+Parity gives Tutte's condition as before. The small solver and the lifts
+therefore avoid both labels. This is the cubic case of Plesn\'ik's
+argument~\cite{plesnik} applied after the reductions.
 
-\section*{Formal verification in Lean 4}
-A companion Lean~4 formalization (\texttt{PetersenNC}, Lean~4.35.0,
-Mathlib revision \texttt{56a00585}; 16~files, 22,652~lines) isolates 71
-closed specification-gate theorems behind a pure specification import
-firewall, paired with exact character-for-character native \texttt{rfl}
-readbacks and a master bundle (143 exported targets). All project files
-contain zero \texttt{sorry}, \texttt{admit}, custom axioms,
-\texttt{native\_decide}, \texttt{partial}, or \texttt{opaque}
-declarations, and every exported target depends solely on the standard
-axioms \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}. Fifteen executable solvers pass
-\texttt{Lean.isNoncomputable = false} and asserted \texttt{\#eval}
-checks. A single atomic four-kernel replay verified the cold
-\texttt{lake --wfail build PetersenNC} compilation (zero errors and
-zero warnings), both \texttt{leanchecker --from-export} and
-\texttt{leanchecker-paranoid --from-export} over the 40,624 top-level
-\texttt{leanexport} records (including 29~Mathlib/core opaque entries),
-and the independent Rust kernel \texttt{nanoda\_bin}, which checked
-42,460~declarations with zero errors.
+For the WSPM suppose the two distinct labels $e,f$ are in one component,
+the other cases following from Theorem~\ref{thm:main}. Root the cut tree
+of Section~\ref{sec:spread} at an endpoint $u$ of $e$ as there. The
+root quotient has the two vertices $\{u\}$ and $V\setminus\{u\}$.
+Call the least common ancestor of the ends of $f$ its owner. If this
+is the root, avoid both labels at the root and lift as usual.
 
-For each labelled edge of a connected bridgeless loopless cubic
-multigraph, the Lean~4 development proves the existence of a well-spread
-perfect matching containing that edge and another avoiding it. It
-formalizes three-edge-cut uncrossing, the laminar cut equations for
-integer edge vectors, and matching lifts through a laminar family. It
-also verifies shore signatures and label- and port-preserving shore
-substitution, certified even-cycle deletion and conditional suppression
-lifts, the mark-forcing lemmas for all even cycle lengths $\ell\ge 4$
-(with nonempty shore and small-cut guards), expander decomposition and
-fault-tolerant diameter, continuous pairwise-independent residue
-sampling, weighted walk prefix dynamic programming, and conditional
-progress in a maximal independent set round. The Lean~4 development does
-not formalize the logspace-uniform deterministic $\NC$ Boolean circuit
-family, polynomial-size or polylogarithmic-depth resource bounds,
-multi-component assembly, or the global deterministic selection,
-maximal-packing progress, and reconstruction proofs; those remain
-arguments of this manuscript.
+Otherwise we must pass a restriction from the owner to the root.
+The key point is that \emph{one forbidden label below a node costs at
+most one incoming state}. At the owner forbid $f$. More generally,
+suppose a proper internal node must avoid a label $g$ between children
+or at a child. For each of its three incoming labels $p$, run the
+ordinary solver forbidding $g$ and $p$. Record each answer under the
+incoming label that it actually uses. At least two different labels
+are recorded, since for each label one of the runs avoids it. Retain
+one answer per recorded label. Send the single missing label to the
+parent as a prohibition at this child. If all three occur, send no
+prohibition. In this latter case all ancestors below the root can
+use their usual tables. The root avoids $e$ and the possible prohibition.
+
+Only the path from the owner to the root needs this computation.
+Each step is a function of four possible messages, including the empty
+one. Tabulate all possibilities simultaneously, using the ordinary
+prescribed-edge tables for an empty input. Pointer doubling composes
+the functions up the path in $O(\log N)$ steps. The downward pass from
+Section~\ref{sec:spread} now uses only recorded states. In particular
+$f$ is absent where it could be output, even if a message coincides
+with an incoming label several times on the path.
+\end{proof}
+
+\subhead{A path of bridge components}
+As an application to ordinary matchings, the reduction of Biedl et
+al.~\cite{bbdl} for a graph whose bridge tree is a path works in
+deterministic $\NC$. Delete all bridges in parallel. Each remaining
+component has at most two degree-two vertices, with all other degrees
+three. Indeed a vertex incident to two bridges would have a third
+bridge and give a node of degree three in the bridge tree. Suppress
+each maximal path through degree-two vertices and forbid its new
+edge. There are at most two such edges per component. Suppression
+preserves bridgelessness, and a loop at a cubic vertex would force a
+bridge. A component consisting only of degree-two vertices is already
+covered by the bridges. Keep the resulting matchings on the cubic
+vertices and add all bridges. This application needs only the ordinary
+two-exclusion procedure.
+
+\section{Meeting the four-edge bonds}\label{sec:four}
+
+\begin{theorem}[Parallel cut covering]\label{thm:four}
+In the model of Theorem~\ref{thm:main} one can construct a WSPM $M$
+with one specified label required or forbidden such that
+\[
+               |M\cap B|\in\{0,2\}
+               \qquad\text{for every four-edge bond }B .
+\]
+Equivalently, the complementary $2$-factor meets every three- and
+four-edge bond.
+\end{theorem}
+
+This is the parallel counterpart of Boyd, Iwata and Takazawa's
+Algorithm 34Cut~\cite[\S5]{bit}. We use the interlacing structure and
+four-port extension principle of Kaiser and \v{S}krekovski~\cite[\S\S3--4]{ks}.
+The issue for parallelism is that the choice of how to split a
+contracted four-edge shore can depend on the solution inside it.
+We separate the cut decomposition from these choices. At an ordinary
+node the output depends on a single partition from each child. At a
+node with crossing cuts we compute the possible transitions around a
+cycle. Both kinds of nodes can be evaluated in parallel even on deep
+trees.
+
+\subsection{Passing through three-edge cuts}\label{sec:pass}
+Use the tree of Section~\ref{sec:spread}. We show that it suffices to
+solve the four-edge problem in each quotient for every required label.
+Indeed the assembly already gives a WSPM, so its complement $F$ meets
+each three-edge cut twice. For any quotient edge, selection in the
+quotient agrees with selection in the final matching. This follows by
+passing its label from the node where it is output, or rejected, down
+the two relevant branches.
+
+We spell out the uncrossing argument of~\cite[Lemma~5.1]{bit}.
+Two unordered splits cross when all four regions are nonempty.
+For a four-edge bond $\bd Z$, induct on the number of splits of
+$\mathcal L$ crossing its split. If there are none, take the shore $Z$
+avoiding $u$. Then $Z$ is a union of children of its smallest containing
+node. Its cut is still a bond in that quotient, since contracting parts
+on either connected shore preserves connectivity.
+
+Otherwise let $S\in\mathcal L$ cross $Z$. Since $|S|$ is odd,
+exactly one shore of the bond meets $S$ in an even number of vertices.
+Take that shore as $Z$. Both shores of the bond have even order, so
+the four regions
+\[
+ A=S\cap Z,\quad B=S\setminus Z,\quad C=Z\setminus S,\quad
+ D=V\setminus(S\cup Z)
+\]
+have $A,C$ even and $B,D$ odd. Write $d(X)=|\bd X|$.
+Submodularity and the difference inequality give
+$d(A)+d(D)\le7$ and $d(C)+d(B)\le7$.
+Thus $d(A),d(C)\in\{2,4\}$.
+There is at least one edge between $A,C$ and at least one between
+$B,D$, since both shores of $\bd Z$ are connected. The number $j$
+between $A,C$ is therefore one or two, as $d(S)=3$.
+
+At least one of $A,C$ is connected with boundary four. If $j=1$ both
+are connected and $d(A)+d(C)=4+2j=6$. If $j=2$ both boundaries are
+four and two edges cannot join four or more components into one.
+Choose such a connected region, say $A$, interchanging $S$ and its
+complement if needed. Its complement is connected too, since $C\cup D$
+is a shore of a three-edge bond and $B\cup D$ a shore of $\bd Z$.
+Thus $\bd A$ is a four-edge bond and $d(D)=3$. The bond $\bd A$
+crosses fewer members of $\mathcal L$ than $\bd Z$. Indeed a split
+compatible with both crossing splits has a shore contained in one
+corner, and $\bd A$ no longer crosses $\bd S$. The induction
+hypothesis and submodularity for $d_F(X)=|\bd X\cap F|$ give
+\[
+ d_F(Z)+2=d_F(Z)+d_F(S)\ge d_F(A)+d_F(D)\ge4 .
+\]
+This proves the reduction.
+
+\subsection{The structure within a quotient}\label{sec:ring}
+Write $J$ for a connected cubic quotient with no nontrivial three-edge
+cut. We will require a given edge in its matching. For $|V(J)|\le8$
+one may use exhaustive search. Here is a direct justification of this
+base case. A bond of size four could be contained in a matching only
+if each shore has at least four vertices. At order eight such a bond
+then consists of four independent edges joining two squares, since
+each connected shore is $2$-regular. Identify corresponding square
+vertices via these edges. If the required matching edge joins the
+squares, the squares share a pair of disjoint adjacencies on the four
+indices. Delete one common adjacency missing the required index from
+both squares and join the two resulting paths at their ends. If the
+required edge lies on a square, take all four joining edges and one
+alternating pair on each square, avoiding the required edge and
+choosing distinct pairs of indices on the two squares. In either case
+the resulting Hamiltonian cycle omits the required edge and meets
+every bond. If there is no potentially offending bond, use the ordinary
+solver.
+
+Assume henceforth $|V(J)|>8$. Then $J$ is three-edge-connected.
+Otherwise, on a side of a two-edge cut with at least four vertices,
+removing a boundary vertex from the shore gives a nontrivial three-edge
+cut. The vertex has just one exit, since the two edges of a two-edge
+cut cannot share an end in a bridgeless cubic graph.
+
+A four-edge cut is now automatically a bond. Call it \emph{proper}
+when each side has at least four vertices. All other four-edge cuts
+have a two-vertex side and cannot be contained in a matching. View
+each proper cut as an unordered split. Call it \emph{strong} if it
+crosses no proper split. Orient all strong splits away from an endpoint
+$u$ of the required edge and build their inclusion tree with all
+singletons and the full set, just as for three-edge cuts.
+
+At an internal node $X$ the parts are its children and, for a proper
+node, the exterior $V(J)\setminus X$. Every proper split that is
+not strong is displayed at exactly one node, meaning that each of its
+sides is a union of at least two parts there. Indeed take the smallest
+node containing the side away from $u$. Compatibility with strong
+splits makes this side a union of children. A single part on either
+side would give a strong split or a singleton. Splits displayed at
+different nodes are compatible.
+
+\begin{lemma}[Cyclic order at a crossing]\label{lem:ring}
+If any split is displayed at a node, its parts can be grouped into
+$t\ge4$ nonempty blocks in cyclic order. Each block is one nonsingleton
+part or two adjacent singleton vertices. Each consecutive pair of
+blocks is joined by exactly two edges, with no other interblock edges.
+The displayed splits are precisely the intervals with at least two
+blocks on either side. The blocks and their order can be found in
+deterministic $\NC$.
+\end{lemma}
+\begin{proof}
+We give the details of the cyclic structure used in the proof of
+Kaiser and \v{S}krekovski~\cite[\S4]{ks}, since the algorithm must
+recover it from the original cuts.
+
+A displayed split crosses another displayed split at the same node. The four corners
+of two crossing proper splits all have the same parity. Opposite
+corners have boundary sizes summing to at most eight. If all are
+odd, each nonsingleton has boundary at least five. A singleton would
+have two adjacent nonsingleton corners, opposite to each other, since
+each side of each split has size at least four. This also contradicts
+the bound of eight. Hence all corners are even and each has boundary
+four. Equality in both cut inequalities excludes diagonal edges.
+The four consecutive edge counts are all two, since adjacent counts
+sum to four and opposite counts sum to four. This gives an initial
+cyclic partition into connected even blocks, each a union of parts.
+
+Take such a partition with the largest possible number $t$ of blocks.
+Every cyclic interval of two through $t-2$ blocks is a proper split.
+For any proper split with side $Y$, its intersection with each such
+interval has even order, by the corner argument in the crossing case
+and by parity in the compatible case. For $t\ge5$ subtract intervals
+of lengths three and two to obtain even intersections with each
+individual block. For $t=4$ the four intersection sizes have the same
+parity, and at least one block has size at least four since $|V(J)|>8$.
+That block itself defines a proper split, giving even parity again.
+
+Suppose $Y$ splits a block and also splits its exterior. In each
+split block the two nonempty pieces have boundary at least four
+each. Since the block has boundary four, at least two internal edges
+cross $\bd Y$. Thus at most two blocks split. With one split block,
+the remaining path of blocks has at least one change of side, costing
+two edges. With two split blocks the internal edges already cost
+four. In both cases each split block has exactly two crossing edges
+inside it, and all its links to its neighbors respect the sides of
+$Y$. Each of its two pieces has boundary four, two edges to the other
+piece and two edges to neighboring blocks. Each is connected since
+two components would need six exits. At least
+one neighbor is unsplit, so both links to that neighbor go to the same
+piece, and both links to the other neighbor go to the other piece.
+This refines the cyclic order. The refinement respects all parts,
+since a split cutting a nonsingleton part must have one side inside
+that part and could not split the exterior of the block. This
+contradicts maximality.
+
+Consequently every block of size at least four defines a strong split
+and is one part. A two-vertex block consists of two singletons joined
+by one edge. No displayed split can divide a block. Its four edges
+allow just two changes of side around the cycle. Conversely each
+interval specified in the lemma crosses another such interval and is
+displayed here.
+
+For the algorithm, two vertices lie in the same block exactly when
+no displayed split separates them. The intervals above distinguish
+all distinct blocks. Test these equivalences in parallel, recover
+adjacency from the edges, and order the cycle by pointer doubling
+from a fixed oriented link. No maximal refinement search is needed.
+\end{proof}
+
+\subsection{A table of five matching choices}\label{sec:tables}
+Each proper internal node $X$ has four ports. We specify a partition
+of these labels into pairs $P,Q$ and supply a matching inside $X$ for
+each of the following sets of matched ports:
+\[
+          \varnothing,\qquad \{p,q\}\quad(p\in P,\ q\in Q).
+\]
+Together with the selected ports the matching covers each vertex of
+$X$ once. No proper four-edge cut with a shore contained in $X$ is
+entirely matched. Only these five choices are promised. They are the
+matching complements of the extension sets at a degree-four vertex
+in~\cite[\S4]{ks}. The root instead needs one complete matching
+containing the specified edge, which is incident to the singleton
+child $\{u\}$.
+
+\subhead{Nodes with no displayed split}
+Represent each nonsingleton child by two adjacent vertices, attaching
+the ports in its two groups to the respective vertices. Every perfect
+matching uses either the joining edge or one port from each group.
+The child's table suffices for lifting. For a proper node represent
+the exterior in exactly the same fashion, trying all three partitions.
+
+Every auxiliary graph so obtained is loopless, cubic and bridgeless.
+Connectivity follows from the connected representatives. A cut
+consisting of one original edge would lift to such a cut in $J$.
+A new joining edge has a bypass because the exterior of the represented
+part is connected in $J$ and stays connected after the other parts
+are replaced. This reasoning holds for every choice of partitions.
+
+At the root use the ordinary prescribed-edge solver. At a proper
+node require the exterior joining edge to obtain the empty set of
+matched ports. To find enough pairs use the square argument
+of~\cite[Lemma~5.2]{bit}. For each ordered pair $a,b$ of distinct
+ports put them on the same exterior vertex and require $a$.
+The matching selects a second port different from $b$. The graph
+on the four ports with the obtained pairs as edges has minimum degree
+at least two. Its missing pairs form a matching. Complete these missing
+pairs to a partition into two pairs, leaving all four cross pairs
+available. Discard the exterior representative and retain the
+corresponding local solutions. At such a node all proper cuts still
+to be checked lie inside a child or are the child boundaries.
+
+\subhead{Nodes with a cyclic order}
+A block of two singleton vertices has the same table, grouping its
+ports by endpoint. Each other block except the exterior is a child
+with a table. Call the two edges between consecutive blocks a link.
+We will never match both edges of more than one link. Since every
+displayed cut is the union of two links, this suffices.
+
+At a block distinguish the left and right links. If its two port
+groups are exactly the two links, all four ways of matching one
+left and one right edge are allowed. Otherwise the allowed one-to-one
+choices give a bijection between the two links, and the block also
+allows both edges on either link alone. In either case the empty
+choice is allowed.
+
+At a proper node remove the exterior block, leaving a chain. We need
+a table on its two end links. The all-empty choice works. If some
+block allows all four one-to-one choices, their composition along the
+chain allows all four end pairs, one edge at each end. If every block
+gives a bijection, composition gives two such pairs. We can also take
+both edges of either end link alone, using the empty choice elsewhere.
+These four pairs form a four-cycle on the ports. Its two color
+classes give the required partition. Figure~\ref{fig:ring} illustrates the second case.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\foreach \i in {0,1,2}{
+  \pgfmathsetmacro{\z}{2.25*\i}
+  \draw[rounded corners=4pt,fill=pale,draw=sea!55] (\z+.32,-.17) rectangle (\z+1.9,1.03);
+  \foreach \y in {0.08,0.78}{
+    \draw[ink,thick] (\z,\y)--(\z+.32,\y);
+    \draw[ink,thick] (\z+1.9,\y)--(\z+2.25,\y);
+    \fill[ink] (\z+.32,\y) circle(1.9pt);
+    \fill[ink] (\z+1.9,\y) circle(1.9pt);
+  }
+  \ifnum\i=1
+   \draw[sea,line width=1.3pt] (\z+.32,.08)--(\z+1.9,.08) (\z+.32,.78)--(\z+1.9,.78);
+  \else
+   \draw[sea,line width=1.3pt] (\z+.32,.08)--(\z+1.9,.78);
+   \draw[sea,line width=1.3pt,preaction={draw=pale,line width=4.6pt}] (\z+.32,.78)--(\z+1.9,.08);
+  \fi
+}
+\foreach \lab/\y in {a/.78,b/.08}{\node[left] at (0,\y) {$\lab$};}
+\foreach \lab/\y in {c/.78,d/.08}{\node[right] at (6.75,\y) {$\lab$};}
+\draw[-{Stealth[length=5pt]},ink,thick] (7.55,.43)--(8.45,.43);
+\draw[sea,line width=1.3pt] (9.3,.92)--(10.65,.92)--(10.65,-.06)--(9.3,-.06)--cycle;
+\foreach \lab/\x/\y/\dir in {a/9.3/.92/left,c/10.65/.92/right,b/9.3/-.06/left,d/10.65/-.06/right}{
+\fill[ink] (\x,\y) circle (2.3pt);
+\node[\dir] at (\x,\y) {$\lab$};}
+\end{tikzpicture}
+\caption{Each line inside a block denotes an allowed pair of ports. The two swaps cancel, giving $ac$ and $bd$. Either $ab$ or
+$cd$ can be taken alone. The cycle at right records the four available
+pairs, with port groups $\{a,d\}$ and $\{b,c\}$.}
+\label{fig:ring}
+\end{figure}
+
+At the root the block containing $u$ consists of two singleton
+vertices. If its internal edge is required, take all links empty.
+For a required link edge, if some block allows all four transitions,
+the relation around the cycle starting at that link is full. Indeed
+every other relation is full or a bijection. Choose a transition
+sequence returning to the required edge. If all relations are bijections,
+take both edges on the required link alone. These rules meet every displayed cut
+in at most two matching edges. In all cases child tables enforce
+the remaining cuts. Compositions of the two-by-two Boolean relations
+use balanced products, recording an intermediate index for each
+successful entry to recover the choices.
+
+\subsection{Parallel evaluation and consequences}\label{sec:eval}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:four}]
+Enumerate cuts by deleting up to four labels, testing connectivity
+on each side. All crossing, inclusion and partition tests use explicit
+polynomial lists. Classify internal nodes by
+$\lfloor\log_2 |X|\rfloor$. A node has at most one child of the same
+class, so the nodes in a class form disjoint chains. Process classes
+in increasing order. The partitions sent by lower classes are already
+known. For the one possible same-class child try all three partitions
+in parallel. Use fixed label order to make every choice deterministic.
+
+The resulting function on three possible partitions can be composed
+up each chain by pointer doubling. Only the partition is needed to
+compute the parent's table. A trial for a hypothetical partition
+stores instructions for the child, never a copy of its subcomputation. Store for each entry the selected local
+edges and the table index requested from each child. Once the root
+answer is chosen, compose these maps down the tree as in
+Section~\ref{sec:spread}, outputting each original edge at the node
+separating its ends. There are $O(\log N)$ classes. In each class
+all ordinary solver calls are in parallel on polynomially many
+graphs of order $O(N)$. The chain and relation operations use
+logarithmic numbers of doubling steps on constant-size tables.
+All arrays can be indexed by a constant number of vertex, cut,
+class and port indices. The bounds and logspace uniformity therefore
+follow from Section~\ref{sec:parallel}. Apply the construction to
+all required states of the three-edge quotients in parallel and use
+Section~\ref{sec:pass}. Requiring an alternative label at the same
+endpoint again suffices to forbid one.
+\end{proof}
+
+\subhead{Why two exclusions stop at three-edge cuts}
+Add the four diameters to the cycle $0,1,\ldots,7,0$ and forbid
+$04$ and $26$. Every even-indexed vertex must be matched to an
+odd-indexed vertex on the cycle. Thus no diameter is used, and only
+the two alternating matchings remain. They are exactly the bonds of
+the shores $\{0,3,4,7\}$ and $\{0,1,4,5\}$. Each shore and its
+complement induce squares. Consequently neither matching satisfies
+Theorem~\ref{thm:four}. In fact the uniform fractional matching cannot be
+a convex combination of matchings obeying both cut conditions on
+this graph. Every such matching uses at least one of $04,26$, but
+their uniform weights sum to $2/3$. For the three-edge condition
+alone two exclusions are best possible already at a single vertex
+of degree three.
+
+\begin{corollary}[Even subgraphs]\label{cor:even}
+In any finite loopless multigraph, logspace-uniform deterministic
+$\NC$ constructs an even subgraph meeting every bond of size three
+or four. It can omit one specified edge.
+\end{corollary}
+\begin{proof}
+This gives a parallel form of the cut-covering result
+of~\cite{ks}. Work component by component. Split each vertex of degree $d>3$ into a path on
+$d-2$ vertices, giving each end two original incident edges and
+each interior vertex one, in label order. A bond lifts unchanged by
+placing each path wholly on its old side. Projection of an even
+subgraph preserves degree parity by summing over the path.
+
+Delete bridges. A bond of size at least two lies in one remaining
+component and stays a bond there. Indeed no bridge belongs to it,
+and within either shore any simple path between vertices in the same
+remaining component avoids bridges. Equivalently one may split off
+bridge sides one at a time, since a bond cannot have edges on both
+sides of a bridge. Ignore isolated vertices and components that are
+cycles. In each other component suppress the degree-two paths.
+The result is loopless bridgeless cubic as in Section~\ref{sec:cert}.
+No parity assumption on the path lengths is needed for an even subgraph.
+A bond of size at least three uses at most one edge per path, since
+two would contain a smaller cut. It therefore projects to a bond
+of the same size, with both shores still connected. Take the
+complementary factor from Theorem~\ref{thm:four} and expand every
+selected path in full. If a specified edge lies on such a path,
+require its compressed label in the matching. All operations use
+parallel connectivity, ranks and pointer doubling on a graph of
+linear size in the input list.
+\end{proof}
+
+\section{The cost of unrestricted exclusions}\label{sec:boundary}
+
+Forbidding two labels is different from specifying a matching of
+arbitrary size to be avoided. Dahlhaus and Karpinski~\cite{dkreg}
+relate general perfect matching to unweighted matching on unrestricted
+regular graphs. Bampis et al.~\cite[Theorem~3.1]{bampis} encode
+bipartite matching by costs in cubic bipartite graphs. We allow
+general inputs and use only disjoint forbidden edges. The host has
+no small cut on which either of our cut conditions could be violated.
+
+\begin{theorem}\label{thm:boundary}
+Let the input be a connected simple cubic graph in which every cut
+of size at most four has a side of at most two vertices, together
+with a matching of forbidden edges. Consider perfect matching
+subject to avoiding those edges. General perfect matching decision
+reduces to decision on these inputs, and general perfect matching
+search reduces to search on them, by logspace-uniform deterministic
+$\NC$ reductions. The output graph has $O(|V|+|E|)$ vertices and
+edges for an input graph $(V,E)$. On these hosts every perfect matching already obeys
+both cut conditions of Theorem~\ref{thm:four}.
+\end{theorem}
+\begin{proof}
+Deleting the forbidden edges gives both reverse reductions.
+For the forward reductions, we may start with a connected simple
+graph of positive even order. Discard loops.
+Parallel copies can be identified and one representative saved.
+An odd component certifies failure. Otherwise join successive even
+components by bridges, which cannot occur in a perfect matching by
+parity. For the empty input or a detected failure, run the construction
+below on a single edge or a three-leaf star, respectively.
+
+We use a cyclic variant of the alternating path replacement
+in~\cite{dkreg}. Replace each vertex of degree $d$ by a cycle of length $2d+27$,
+attaching its old incidences at positions $0,2,\ldots,2d-2$.
+The odd cycle needs at least one external match. If it used two or
+more, consecutive used positions in the linear order would leave
+an odd number of intervening vertices that must be paired internally.
+One external match always extends by pairing consecutive vertices on
+the remaining path.
+The resulting connected simple graph $H$ has even order, degrees two
+and three, and $m>24$ edges. The additive constant only provides
+room for the ordering below.
+
+Subdivide every edge of $H$ twice to obtain $K$. A perfect matching
+uses both end edges or just the middle edge of each resulting path.
+Thus this operation preserves feasibility in both directions.
+Add a disjoint cycle $D$ with one position for each degree-two vertex
+of $K$ and join that vertex to its position by a spoke. The spokes form
+the forbidden matching. There are $2m+q$ positions, where $q$ counts
+degree-two vertices of $H$. Since $H$ has even order and an even
+number of odd-degree vertices, $q$ is even. Hence $D$ can be matched
+internally, and avoidance is equivalent to matching $K$.
+
+We choose the order on $D$ with two properties:
+\begin{enumerate}
+\item The two subdivision vertices of each edge have antipodal positions.
+\item Adjacent degree-two vertices of $K$ have positions at cyclic
+distance at least three.
+\end{enumerate}
+In each half place a list of $m$ subdivision vertices, one per edge
+in the same order in both halves, followed by half of the $q$ old
+degree-two vertices. Both types of list have length at least three,
+since each replacement cycle contributes $d+27$ degree-two vertices.
+Rotate the two edge lists by the same offset.
+Besides the antipodal pairs, the only adjacencies to check are between
+an old vertex and a subdivision vertex. Across the four list boundaries
+there are at most twelve position pairs at distance one or two
+(one at distance one and two at distance two per boundary). Each
+rules out at most two offsets, one per edge at the old vertex.
+Try all $m$ offsets in parallel.
+
+We verify the cut bound. If $D$ is on one side, the other side $U$
+lies in $K$ and contains at most four subdivision vertices, by the
+spokes. It induces a forest, since a cycle in $K$ uses at least six
+subdivision vertices. For nonempty $U$ its boundary is at least
+$3|U|-2(|U|-1)=|U|+2$.
+
+If $D$ is split, let $a$ count crossing edges of $K$ and $b$ crossing
+spokes. With $a=0$, connectivity of $K$ puts all of it on one side,
+and at most two vertices of $D$ lie opposite. Otherwise $D$ contributes
+exactly two edges, so each side on $D$ is an interval and $a+b\le2$.
+For $a=1$ the cut in $K$ is on a subdivided bridge of $H$. Each side
+of that bridge contains a cycle, by minimum degree two. Thus each side
+contains at least two complete antipodal pairs of subdivision vertices.
+With $b\le1$ each interval on $D$ must still contain an antipodal
+pair. This is impossible since each such interval contains more than
+half the positions.
+
+Finally suppose $a=2$ and $b=0$. Take the side whose interval on
+$D$ has at most half the positions. It contains no antipodal pair.
+Since no spoke crosses, the corresponding set in $K$ contains
+at most one subdivision vertex of each old edge. It induces a forest
+with at most one old vertex per component. A tree component $T$ has
+$2+\sum_{v\in T}(\deg_K(v)-2)$ exits in $K$. Thus there is just
+one component and all its vertices have degree two in $K$. It is a
+path with at most one subdivision vertex on either side of the
+possible old vertex, hence at most three vertices.
+Its spoke positions form exactly the corresponding interval on $D$.
+Two adjacent path vertices in that interval would contradict the
+distance condition. Hence this side consists of a single vertex of
+$K$ and its position on $D$.
+
+The host is simple and cubic. A one-vertex side has boundary
+three and a two-vertex side has boundary at least four. A perfect
+matching meets the first boundary once and the second in zero or two
+edges. Thus the cut conditions are automatic. Connectivity tests, ranks,
+the offset checks and the projection of a solution have logspace-uniform
+$\NC$ implementations. The lengths of all replacement cycles sum to
+$O(|V|+|E|)$ for the original input, as do the subsequent additions.
+\end{proof}
+
+In particular, assigning cost one to the spokes and zero elsewhere
+makes even the zero-optimum test for a weighted WSPM at least as hard
+under these reductions as general perfect matching decision. The
+search reduction uses a returned matching. It does not presume a
+parallel reduction from search to decision.
+
+\section*{Verification and scope}
+The companion Lean~4 development proves, for each label of a connected
+bridgeless loopless cubic multigraph, the existence of a WSPM containing
+it and of one avoiding it. It also proves local substitution and
+certified deletion results, a matching lift given the chain decomposition,
+and the laminar cut equations for integer edge vectors. Its progress
+results include the shortest-cycle cases under explicit hypotheses
+on the available vertices and small cuts. The derivation of those
+hypotheses from maximality is part of the proof in Section~\ref{sec:progress}.
+
+The formal walk identity sums products of weights with step and
+edge-label restrictions. The directional port tests, joint prefix
+encoding and deterministic assembly are supplied in Section~\ref{sec:parallel}.
+The circuit bounds, the two-exclusion construction, the four-edge
+algorithm, Corollary~\ref{cor:even} and the reduction in
+Theorem~\ref{thm:boundary} are proved on paper. No part of the
+argument requires an external certificate or a catalogue of graphs.
+
+The accompanying Python program compares the reductions with exact
+small matching and connectivity searches. It enumerates vertex-labelled
+loopless cubic multigraphs through order six and simple cubic graphs
+of order eight. On connected bridgeless inputs it tests prescribed
+lifts and alternating deletions in detail through order six and on a
+fixed sample at order eight. The other eight-vertex cases are tested
+for label coverage by WSPMs. Separate tests compare weighted walk
+counts with explicit encodings, integrate residue cells with rational
+arithmetic and check packing on explicit families.
+
+The procedures in Theorems~\ref{thm:two} and~\ref{thm:four} are checked on connected
+bridgeless inputs through order six and on examples with nested cuts
+and cyclic tables. These tests use serial tree traversal, exhaustive
+local matching search and direct enumeration of small ring assignments.
+They neither generate the uniform circuits nor establish asymptotic
+progress. No theorem depends on the tests.
+
 
 \paragraph{Author contributions and use of AI.}
-Qian Peng and Peiwei Wu conceived the research program, formulated the cross-domain mathematical transfers and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript preparation and editing.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript preparation and editing.
 
 \begingroup
 \small
@@ -1300,6 +1918,11 @@ N. Anari and V. V. Vazirani.
 \paper{10.1145/3397504}{Planar graph perfect matching is in NC}.
 \emph{Journal of the ACM} 67(4), Article 21, 1--34, 2020.
 Presented at FOCS 2018.
+
+\bibitem{bampis}
+E. Bampis, A. Giannakos, A. Karzanov, Y. Manoussakis and I. Milis.
+\href{https://www.numdam.org/item/ITA_2000__34_2_87_0/}{Perfect matching in general vs. cubic graphs: a note on the planar and bipartite cases}.
+\emph{RAIRO -- Theoretical Informatics and Applications} 34(2), 87--97, 2000.
 
 \bibitem{bbdl}
 T. C. Biedl, P. Bose, E. D. Demaine and A. Lubiw.
@@ -1376,6 +1999,11 @@ T. Kaiser, D. Kr\'al' and S. Norine.
 In \emph{Topics in Discrete Mathematics}, Algorithms and Combinatorics 26,
 225--230, 2006.
 
+\bibitem{ks}
+T. Kaiser and R. \v{S}krekovski.
+\paper{10.1137/070683635}{Cycles intersecting edge-cuts of prescribed sizes}.
+\emph{SIAM Journal on Discrete Mathematics} 22(3), 861--874, 2008.
+
 \bibitem{kuw}
 R. M. Karp, E. Upfal and A. Wigderson.
 \paper{10.1007/BF02579407}{Constructing a perfect matching is in random NC}.
@@ -1393,7 +2021,7 @@ K. Mulmuley, U. V. Vazirani and V. V. Vazirani.
 
 \bibitem{pw}
 Q. Peng and P. Wu.
-\paper{10.5281/zenodo.25532797}{General perfect matching in quasi-$\NC^2$:
+\paper{10.5281/zenodo.25542094}{General perfect matching in quasi-$\NC^2$:
 Exact counting of shortest augmenting paths in NC and deterministic
 $\NC^3$ search for one path}. Zenodo, 2026.
 

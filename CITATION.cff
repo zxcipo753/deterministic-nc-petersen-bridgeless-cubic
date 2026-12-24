@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the manuscript when using the result, the Python verification program, or the Lean 4 formalization."
 type: software
 title: "Deterministic NC Perfect Matching and Well-Spread Perfect Matchings in Bridgeless Cubic Multigraphs"
-version: "1.1.0"
-date-released: "2026-12-23"
+version: "2.0.0"
+date-released: "2026-12-25"
 license: MIT
 authors:
   - family-names: Peng

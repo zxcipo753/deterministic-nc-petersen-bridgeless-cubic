@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Standalone audit and 4-kernel replay verifier for the PetersenNC Lean 4 formalization.
+"""Source audit and proof replay driver for the PetersenNC Lean 4 formalization.
 
 Checks source hygiene (zero `sorry`, `admit`, custom `axiom`, `native_decide`, `sorryAx`,
 `unsafe`, `implemented_by`, `extern`, `partial`, `opaque`, or linter disables), pure SpecGate
-import firewall, exact character-for-character `*_rfl` proposition readbacks, runs
+import firewall, normalized `*_rfl` proposition readbacks, runs
 `lake --wfail build PetersenNC`, verifies `#print axioms` strictly ⊆
 {propext, Classical.choice, Quot.sound} for all 143 exported MainTheorem targets, checks
-`Lean.isNoncomputable == false` and runs concrete `#eval` tests on all 15 executable solvers,
+`Lean.isNoncomputable == false` and records selected concrete `#eval` examples,
 exports the closed proof terms via `leanexport`, audits the NDJSON export closure, and replays
-it independently through `leanchecker`, `leanchecker-paranoid`, and stock Rust `nanoda_bin`.
+it through `leanchecker`, `leanchecker-paranoid`, and stock Rust `nanoda_bin`.
 """
 
 from __future__ import annotations
@@ -588,7 +588,7 @@ def main() -> int:
         return 0
 
     if sys.platform == "darwin":
-        raise RuntimeError("Run the build and proof replay on the remote Colab node. Use --static-only locally.")
+        raise RuntimeError("Full replay requires a compatible Linux environment. On macOS use --static-only.")
 
     env = build_base_env()
     bins = resolve_lake_binaries(root, env)
